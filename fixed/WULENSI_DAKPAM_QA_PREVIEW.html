@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wulensi–Dakpam Road Survey QA &amp; Route Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  :root {
+    --background: #f8fafc; --card: #ffffff; --foreground: #0f172a; --muted-foreground: #475569;
+    --border: #cbd5e1; --primary: #2563eb; --primary-foreground: #ffffff;
+    --chart-1: #2563eb; --chart-2: #059669; --chart-3: #0891b2;
+    --warning: #d97706; --error: #dc2626; --success: #16a34a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #0f172a; --card: #1e293b; --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --border: #334155; --primary: #3b82f6; --primary-foreground: #ffffff;
+      --chart-1: #60a5fa; --chart-2: #34d399; --chart-3: #22d3ee;
+      --warning: #fbbf24; --error: #f87171; --success: #4ade80;
+    }
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Wulensi–Dakpam Road — Survey QA &amp; Route Preview</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Ghana Metre Grid (Leigon / EPSG:25000) &middot; PENZD (Metres) &middot; Lot 1 (0+000–6+018) &amp; Lot 2 (6+018–11+806 + Dakpam T-Junction)</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums">5,542 Cleaned Pts</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums text-[var(--success)]">0 PID Collisions</span>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Main Alignment</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5">11.81 km</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">L1: 6.02 &middot; L2: 5.79 km</div>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Elevation Relief</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5">57.3 m</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">104.85 – 162.12 m</div>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Existing Road Width</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5">3.73 m</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">Median RL–RR</div>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Max CL Grade</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5 text-[var(--error)]">+11.9 / -10.2%</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">Culvert 3 humpback</div>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Close Conflicts</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5 text-[var(--warning)]">45 pts</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">24 util &le;10m &middot; 21 bldg &le;12m</div>
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+        <div class="text-[var(--muted-foreground)]">Pillar QA Max &Delta;Z</div>
+        <div class="text-base font-semibold font-mono tabular-nums mt-0.5 text-[var(--warning)]">46.0 mm</div>
+        <div class="text-[var(--muted-foreground)] mt-0.5">26 GHA WD 22 pillars</div>
+      </div>
+    </section>
+
+    <!-- Hotspot Quick-Jump Bar + Layer Toggles -->
+    <section class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2.5 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[var(--muted-foreground)] font-medium mr-1">Zoom to:</span>
+        <button data-spot="full" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Full Corridor</button>
+        <button data-spot="wulensi" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">0+000 Wulensi</button>
+        <button data-spot="culv1" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">3+650 Culvert 1</button>
+        <button data-spot="village" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">4+300 Village Pinch</button>
+        <button data-spot="culv2" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">5+455 Culvert 2</button>
+        <button data-spot="lot6" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">6+018 Lot Tie-in</button>
+        <button data-spot="culv3" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">10+160 Culvert 3 Hump</button>
+        <button data-spot="dakpam" class="spot-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">11+806 Dakpam Jct</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="lyrSwath" type="checkbox" checked class="accent-[var(--primary)]" /><span>Survey Swath</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="lyrPillars" type="checkbox" checked class="accent-[var(--primary)]" /><span>Pillars (26)</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="lyrCulv" type="checkbox" checked class="accent-[var(--primary)]" /><span>Box Culverts (3)</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="lyrUtil" type="checkbox" checked class="accent-[var(--primary)]" /><span>Utilities (80)</span></label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="lyrEnc" type="checkbox" checked class="accent-[var(--primary)]" /><span>Buildings / Veg (65)</span></label>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="zoomIn" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer font-mono">+</button>
+          <button id="zoomOut" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer font-mono">&minus;</button>
+          <button id="resetView" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Plan + Station Inspector -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- Plan Canvas -->
+      <div class="lg:col-span-8 p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex flex-col min-w-0">
+        <div class="flex items-center justify-between gap-2 pb-2 text-xs">
+          <span class="font-semibold">Plan View (Drag to pan &middot; Scroll to zoom &middot; Hover road to sync profile)</span>
+          <span id="planCoords" class="font-mono tabular-nums text-[var(--muted-foreground)]">E: — , N: —</span>
+        </div>
+        <div class="relative w-full rounded border border-[var(--border)] overflow-hidden" style="height: 360px;">
+          <canvas id="planCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded inline-block" style="background:var(--chart-1)"></span>Lot 1 CL</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded inline-block" style="background:var(--chart-2)"></span>Lot 2 CL</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rotate-45 inline-block" style="background:var(--chart-3)"></span>Box Culvert</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span>HT/EP/Hydrant</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block" style="background:var(--error)"></span>Building/Wall</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--success)"></span>Forest/Cashew</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 inline-block border border-current"></span>Control Pillar</span>
+        </div>
+      </div>
+
+      <!-- Live Station Inspector -->
+      <div class="lg:col-span-4 p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-3 text-xs min-w-0">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+            <span class="font-semibold">Synchronized Station Inspector</span>
+            <span id="inspLot" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">LOT 1</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Chainage</div>
+              <div id="inspCh" class="text-sm font-semibold font-mono tabular-nums mt-0.5">Km 0+000</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">EG Centerline Z</div>
+              <div id="inspZ" class="text-sm font-semibold font-mono tabular-nums mt-0.5">162.12 m</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Local Grade</div>
+              <div id="inspG" class="text-sm font-semibold font-mono tabular-nums mt-0.5">0.0%</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">500m Swath (L / R)</div>
+              <div id="inspSwath" class="text-sm font-semibold font-mono tabular-nums mt-0.5">22.9 / 24.1 m</div>
+            </div>
+          </div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Easting / Northing</span><span id="inspEN" class="font-mono tabular-nums">383961, 441541</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Nearest Pillar</span><span id="inspPil" class="font-mono tabular-nums">P01 (0m, R 41.4m)</span></div>
+          </div>
+          <div>
+            <div class="font-medium text-[var(--muted-foreground)] mb-1">Nearby Features (&plusmn;150 m)</div>
+            <div id="inspNear" class="space-y-1 max-h-36 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)]">
+          <label class="block text-[var(--muted-foreground)] mb-1">Scrub Chainage (0+000 &rarr; 11+806)</label>
+          <input id="chSlider" type="range" min="0" max="467" value="0" class="w-full accent-[var(--primary)]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Longitudinal Profile Canvas -->
+    <section class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-semibold">Existing Longitudinal Profile (EG Centerline &middot; Hover or click to inspect &amp; jump on Plan)</span>
+        <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-1 inline-block" style="background:var(--error)"></span>Grade &ge; 5% (Culvert Approaches)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rotate-45 inline-block" style="background:var(--chart-3)"></span>Box Culvert Deck &amp; Invert</span>
+        </div>
+      </div>
+      <div class="relative w-full rounded border border-[var(--border)] overflow-hidden" style="height: 220px;">
+        <canvas id="profCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+      </div>
+    </section>
+
+    <!-- Bottom Tabbed Engineering QA Tables -->
+    <section class="rounded-lg bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
+      <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-2 pt-2 gap-1">
+        <button data-tab="culverts" class="tab-btn px-3 py-2 font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">Culverts &amp; Pinch Points</button>
+        <button data-tab="swath" class="tab-btn px-3 py-2 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] cursor-pointer">Corridor Swath Width (500m)</button>
+        <button data-tab="pillars" class="tab-btn px-3 py-2 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] cursor-pointer">Control Pillar QA (26)</button>
+      </div>
+
+      <!-- Tab 1: Culverts & Pinch Points -->
+      <div id="tab-culverts" class="tab-panel p-3 space-y-4">
+        <div id="culvCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold">Utility &amp; Encumbrance Pinch Points (Click row to zoom Plan View)</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-flt="close" class="flt-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Critical (&le;10m util / &le;12m bldg)</button>
+              <button data-flt="util" class="flt-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">All Utilities (80)</button>
+              <button data-flt="bldg" class="flt-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Buildings &amp; Walls (57)</button>
+              <button data-flt="veg" class="flt-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Forest / Cashew (8)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-72 overflow-y-auto border border-[var(--border)] rounded">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-[var(--card)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <tr>
+                  <th class="p-2">Chainage</th>
+                  <th class="p-2">Code</th>
+                  <th class="p-2">Side &amp; Offset</th>
+                  <th class="p-2">Easting</th>
+                  <th class="p-2">Northing</th>
+                  <th class="p-2">Risk</th>
+                </tr>
+              </thead>
+              <tbody id="conflictBody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Swath Width -->
+      <div id="tab-swath" class="tab-panel hidden p-3 space-y-2">
+        <p class="text-[var(--muted-foreground)]">Maximum surveyed <code class="font-mono">GL</code> offset left and right of centerline per 500 m bin. Bins with &lt;14 m on either side are flagged for daylight-slope checking.</p>
+        <div class="overflow-x-auto border border-[var(--border)] rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="p-2">Chainage Bin</th>
+                <th class="p-2">Max Left (m)</th>
+                <th class="p-2">Max Right (m)</th>
+                <th class="p-2">Total Swath (m)</th>
+                <th class="p-2">Visual Swath (L &larr; CL &rarr; R)</th>
+                <th class="p-2">Med. Road W (m)</th>
+              </tr>
+            </thead>
+            <tbody id="swathBody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Pillar QA -->
+      <div id="tab-pillars" class="tab-panel hidden p-3 space-y-2">
+        <p class="text-[var(--muted-foreground)]">Observation 1 vs. Observation 2 closures from <code class="font-mono">WULENSI DAKPAM PILLARS.xlsx</code>. Residuals &gt;25 mm are highlighted—verify with spirit leveling prior to construction setting-out.</p>
+        <div class="overflow-x-auto border border-[var(--border)] rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[var(--background)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="p-2">Pillar</th>
+                <th class="p-2">Approx. Ch</th>
+                <th class="p-2">Offset (m)</th>
+                <th class="p-2">Avg Z (m)</th>
+                <th class="p-2">&Delta;E (mm)</th>
+                <th class="p-2">&Delta;N (mm)</th>
+                <th class="p-2">&Delta;Z (mm)</th>
+              </tr>
+            </thead>
+            <tbody id="pillarBody" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+const DATA = {"E0":377800.0,"N0":441500.0,"meta":{"project":"Wulensi - Dakpam Road (Lot 1 & Lot 2)","crs":"Ghana Metre Grid (Leigon / EPSG:25000)","format":"PENZD (Metres)","total_length_m":11805.6,"lot1_length_m":6017.8,"lot2_length_m":5787.8,"total_points":5542,"eg_points":5351,"elev_min":104.85,"elev_max":162.12,"road_width_med":3.73,"max_grade_up":11.93,"max_grade_dn":-10.15,"steep_segments":8,"fixes_logged":213,"close_utilities_10m":24,"close_buildings_12m":21},"cl":[[0,6161,41,162.12,0.0],[26,6138,53,161.29,-3.2],[52,6116,67,160.84,-1.8],[78,6094,79,160.39,-1.8],[104,6072,93,160.09,-1.1],[129,6050,106,159.8,-1.2],[154,6028,118,159.49,-1.2],[180,6006,132,159.26,-0.9],[206,5984,145,159.1,-0.6],[231,5961,156,158.89,-0.8],[257,5939,170,158.9,0.0],[283,5916,182,158.77,-0.5],[309,5894,195,158.71,-0.2],[335,5872,209,158.64,-0.2],[360,5850,221,158.45,-0.8],[386,5828,234,158.3,-0.6],[411,5806,247,158.2,-0.4],[437,5784,260,158.16,-0.2],[462,5762,273,158.02,-0.6],[488,5740,287,158.22,0.7],[514,5717,300,158.33,0.5],[540,5695,312,158.47,0.6],[566,5672,325,158.6,0.5],[592,5650,338,158.88,1.1],[617,5628,351,159.05,0.7],[642,5606,363,159.21,0.6],[668,5583,375,159.41,0.8],[693,5561,388,159.54,0.5],[719,5539,399,159.6,0.2],[744,5517,412,159.75,0.6],[769,5494,423,159.8,0.2],[794,5472,435,159.73,-0.3],[820,5449,447,159.77,0.1],[846,5426,458,159.74,-0.1],[871,5403,469,159.64,-0.4],[896,5380,480,159.41,-0.9],[922,5358,490,159.4,-0.1],[946,5335,500,159.22,-0.7],[972,5312,510,158.98,-0.9],[997,5288,520,158.8,-0.7],[1022,5264,528,158.53,-1.1],[1048,5240,536,158.38,-0.6],[1074,5216,547,158.17,-0.8],[1100,5195,561,157.84,-1.3],[1125,5174,576,157.35,-1.9],[1150,5154,591,156.9,-1.8],[1176,5133,606,156.54,-1.4],[1201,5114,622,156.17,-1.5],[1226,5094,639,155.73,-1.7],[1251,5076,656,155.38,-1.4],[1277,5058,673,154.8,-2.2],[1302,5042,692,154.47,-1.4],[1327,5023,710,154.19,-1.1],[1352,5005,727,153.92,-1.1],[1377,4988,745,153.61,-1.2],[1402,4971,763,153.19,-1.6],[1427,4953,781,152.66,-2.1],[1452,4935,798,152.33,-1.3],[1477,4918,817,152.01,-1.3],[1502,4900,834,151.6,-1.6],[1528,4883,854,151.31,-1.1],[1554,4865,872,150.86,-1.8],[1580,4848,891,150.75,-0.4],[1606,4830,910,150.42,-1.2],[1631,4812,928,150.06,-1.4],[1656,4794,945,149.72,-1.3],[1682,4776,964,149.37,-1.4],[1706,4758,981,148.97,-1.6],[1732,4739,998,148.72,-1.0],[1758,4722,1017,148.39,-1.3],[1783,4704,1036,147.8,-2.3],[1809,4687,1054,147.28,-2.0],[1835,4669,1073,146.9,-1.5],[1860,4651,1091,146.58,-1.3],[1885,4634,1110,146.24,-1.4],[1910,4617,1127,145.87,-1.5],[1935,4600,1146,145.39,-1.9],[1960,4584,1166,144.99,-1.6],[1986,4567,1184,144.67,-1.3],[2011,4550,1203,144.36,-1.2],[2036,4531,1220,143.88,-1.9],[2060,4515,1238,143.52,-1.4],[2086,4499,1258,143.05,-1.9],[2111,4483,1277,142.68,-1.5],[2136,4465,1294,142.33,-1.4],[2161,4448,1312,141.77,-2.3],[2185,4430,1329,141.35,-1.7],[2210,4412,1347,140.88,-1.9],[2236,4395,1365,140.53,-1.4],[2265,4374,1386,139.95,-2.0],[2290,4356,1404,139.51,-1.7],[2315,4340,1422,139.0,-2.1],[2341,4324,1442,138.53,-1.8],[2366,4306,1461,137.95,-2.3],[2391,4289,1479,137.43,-2.1],[2417,4272,1497,136.82,-2.4],[2442,4255,1517,136.29,-2.1],[2467,4238,1535,135.79,-2.0],[2492,4223,1554,135.0,-3.2],[2517,4209,1576,134.25,-3.0],[2542,4193,1595,133.76,-1.9],[2567,4176,1613,133.07,-2.8],[2592,4159,1631,132.4,-2.7],[2617,4141,1649,131.87,-2.1],[2643,4122,1666,131.21,-2.6],[2667,4105,1684,130.38,-3.3],[2692,4086,1700,129.95,-1.8],[2718,4067,1717,129.43,-2.0],[2743,4048,1734,128.87,-2.2],[2768,4030,1752,128.17,-2.8],[2794,4012,1770,127.57,-2.4],[2819,3994,1788,126.93,-2.5],[2844,3975,1804,126.31,-2.5],[2870,3956,1821,125.84,-1.9],[2895,3937,1837,125.31,-2.1],[2920,3917,1854,124.84,-1.8],[2946,3898,1870,124.4,-1.8],[2972,3878,1887,123.88,-2.0],[2997,3860,1904,123.37,-2.0],[3022,3842,1922,123.01,-1.4],[3048,3824,1940,122.58,-1.7],[3073,3805,1957,122.15,-1.7],[3098,3787,1974,121.68,-1.8],[3123,3769,1992,121.21,-1.9],[3149,3751,2009,120.71,-2.0],[3174,3732,2026,120.18,-2.1],[3199,3713,2043,119.92,-1.1],[3224,3696,2062,119.49,-1.7],[3249,3678,2079,118.96,-2.1],[3276,3659,2097,118.43,-2.0],[3301,3642,2116,117.77,-2.6],[3328,3624,2136,116.89,-3.4],[3353,3606,2153,116.3,-2.3],[3379,3587,2172,115.82,-1.8],[3406,3570,2192,115.07,-2.8],[3433,3553,2213,114.34,-2.7],[3458,3539,2235,113.39,-3.7],[3484,3528,2258,112.16,-4.8],[3510,3513,2279,111.31,-3.3],[3537,3498,2301,110.98,-1.2],[3562,3483,2322,111.04,0.2],[3588,3468,2343,110.66,-1.4],[3615,3452,2364,111.11,1.7],[3641,3440,2387,112.6,5.8],[3667,3429,2410,112.27,-1.3],[3693,3414,2432,112.4,0.5],[3719,3399,2454,113.4,3.8],[3745,3380,2471,114.09,2.7],[3770,3359,2485,114.41,1.2],[3796,3337,2499,114.92,2.0],[3821,3316,2513,115.23,1.2],[3847,3294,2526,115.65,1.6],[3876,3269,2540,116.05,1.4],[3898,3248,2550,116.34,1.3],[3924,3226,2562,116.65,1.2],[3950,3203,2573,116.98,1.3],[3975,3180,2584,117.24,1.0],[4000,3159,2598,117.67,1.7],[4026,3144,2619,118.19,2.0],[4052,3132,2642,118.68,1.9],[4077,3122,2666,119.24,2.2],[4103,3112,2689,119.79,2.1],[4128,3099,2711,120.13,1.3],[4154,3085,2733,120.4,1.1],[4180,3072,2754,120.72,1.2],[4206,3060,2778,120.97,1.0],[4231,3051,2801,121.48,2.0],[4256,3041,2825,121.77,1.1],[4283,3030,2849,122.12,1.3],[4309,3019,2872,122.51,1.5],[4335,3010,2897,122.73,0.8],[4361,3000,2921,123.1,1.4],[4387,2991,2945,123.34,0.9],[4412,2978,2967,123.54,0.8],[4438,2964,2989,123.58,0.2],[4463,2951,3010,123.59,0.0],[4489,2938,3033,123.64,0.2],[4515,2926,3056,123.64,-0.0],[4542,2914,3079,123.56,-0.3],[4567,2901,3101,123.4,-0.6],[4593,2885,3121,123.35,-0.2],[4619,2868,3141,123.14,-0.8],[4645,2852,3161,122.89,-1.0],[4671,2836,3182,122.55,-1.3],[4696,2820,3203,122.4,-0.6],[4722,2806,3224,122.12,-1.1],[4748,2791,3245,121.83,-1.1],[4774,2777,3267,121.59,-0.9],[4800,2763,3289,121.34,-0.9],[4826,2749,3310,121.05,-1.1],[4851,2735,3332,120.61,-1.7],[4877,2724,3355,120.33,-1.1],[4902,2717,3379,120.02,-1.2],[4928,2713,3404,119.86,-0.7],[4953,2713,3430,119.58,-1.1],[4978,2713,3455,119.37,-0.8],[5004,2713,3480,119.17,-0.8],[5028,2713,3505,118.86,-1.3],[5053,2714,3530,118.57,-1.1],[5079,2714,3555,118.19,-1.5],[5104,2712,3580,117.84,-1.4],[5129,2709,3605,117.47,-1.5],[5155,2703,3630,116.95,-2.0],[5180,2702,3656,116.69,-1.0],[5205,2698,3681,116.35,-1.3],[5230,2694,3706,116.04,-1.3],[5256,2691,3730,115.76,-1.1],[5281,2690,3756,115.4,-1.4],[5306,2689,3781,114.94,-1.9],[5331,2689,3806,114.13,-3.2],[5356,2684,3831,113.69,-1.7],[5380,2673,3852,112.16,-6.4],[5405,2669,3877,113.03,3.5],[5430,2665,3902,114.31,5.1],[5456,2658,3926,115.59,5.0],[5481,2648,3950,114.72,-3.4],[5507,2635,3972,114.74,0.1],[5534,2624,3996,115.27,2.0],[5559,2614,4019,116.29,4.0],[5585,2604,4043,116.88,2.3],[5610,2596,4067,117.31,1.7],[5636,2587,4092,117.93,2.5],[5662,2581,4117,118.36,1.6],[5687,2575,4141,119.14,3.1],[5713,2567,4166,119.58,1.7],[5739,2560,4190,120.15,2.2],[5764,2554,4216,120.59,1.7],[5790,2550,4240,120.91,1.3],[5815,2547,4265,121.47,2.2],[5840,2543,4290,121.74,1.1],[5865,2537,4315,122.14,1.6],[5891,2530,4339,122.33,0.7],[5916,2523,4364,122.96,2.5],[5942,2517,4388,123.45,2.0],[5967,2511,4413,123.73,1.1],[5993,2504,4438,124.31,2.2],[6018,2499,4462,124.87,2.2],[6026,2498,4471,125.07,2.4],[6051,2493,4496,125.57,2.0],[6076,2488,4520,125.97,1.6],[6102,2483,4545,126.55,2.3],[6127,2478,4569,127.05,2.0],[6151,2475,4594,127.48,1.8],[6176,2470,4618,128.0,2.0],[6201,2466,4643,128.66,2.7],[6226,2460,4667,129.49,3.3],[6252,2456,4692,130.01,2.0],[6278,2448,4717,130.8,3.0],[6302,2440,4740,131.25,1.9],[6326,2434,4763,131.53,1.1],[6351,2424,4787,131.85,1.3],[6377,2416,4811,132.06,0.8],[6403,2405,4834,132.41,1.3],[6428,2396,4858,132.8,1.5],[6454,2387,4882,133.32,2.1],[6478,2378,4905,133.64,1.3],[6504,2369,4929,134.18,2.1],[6529,2361,4953,134.62,1.7],[6554,2351,4976,135.06,1.8],[6579,2342,4999,135.47,1.7],[6604,2332,5022,136.01,2.1],[6629,2322,5045,136.56,2.2],[6654,2314,5068,137.04,2.0],[6679,2305,5092,137.52,1.9],[6704,2296,5114,138.04,2.1],[6729,2286,5138,138.56,2.0],[6754,2278,5161,138.83,1.1],[6780,2269,5186,139.34,1.9],[6804,2259,5208,139.87,2.1],[6829,2250,5232,140.31,1.8],[6854,2242,5255,140.84,2.1],[6880,2232,5279,141.31,1.8],[6905,2223,5302,141.65,1.4],[6930,2214,5326,142.05,1.6],[6955,2204,5349,142.47,1.7],[6980,2195,5372,142.82,1.4],[7005,2186,5395,143.45,2.6],[7030,2176,5418,144.21,3.0],[7056,2166,5442,144.46,1.0],[7081,2157,5465,144.85,1.6],[7106,2148,5489,145.35,2.0],[7131,2139,5512,145.91,2.2],[7156,2130,5536,146.34,1.7],[7181,2120,5559,146.87,2.1],[7207,2110,5582,147.44,2.2],[7232,2101,5606,147.88,1.7],[7258,2092,5630,148.37,2.0],[7283,2083,5653,148.98,2.4],[7309,2073,5677,149.55,2.2],[7334,2064,5700,149.99,1.7],[7360,2054,5724,150.41,1.6],[7385,2046,5748,150.84,1.7],[7410,2038,5772,151.2,1.4],[7435,2029,5796,151.58,1.5],[7461,2019,5819,151.73,0.6],[7486,2010,5843,151.54,-0.8],[7511,2001,5866,151.77,0.9],[7537,1991,5890,151.88,0.4],[7562,1981,5913,151.4,-1.9],[7587,1971,5936,151.29,-0.5],[7612,1963,5960,151.15,-0.6],[7637,1954,5983,150.83,-1.3],[7662,1946,6007,150.61,-0.9],[7687,1936,6029,150.2,-1.7],[7712,1923,6051,149.71,-1.9],[7737,1909,6071,149.42,-1.2],[7761,1894,6091,149.03,-1.6],[7786,1880,6111,148.54,-1.9],[7811,1865,6131,148.05,-2.0],[7836,1850,6151,147.58,-1.9],[7860,1835,6170,147.04,-2.2],[7885,1820,6190,146.64,-1.6],[7910,1806,6210,146.25,-1.6],[7934,1791,6230,145.77,-1.9],[7959,1777,6250,145.35,-1.7],[7984,1764,6272,145.18,-0.7],[8010,1750,6293,144.87,-1.2],[8034,1735,6313,144.54,-1.3],[8059,1722,6334,144.24,-1.2],[8084,1708,6354,144.08,-0.7],[8109,1694,6374,143.75,-1.3],[8134,1680,6395,143.49,-1.0],[8159,1665,6416,143.27,-0.9],[8183,1651,6435,142.89,-1.6],[8208,1635,6454,142.56,-1.3],[8233,1619,6474,142.31,-1.0],[8257,1603,6492,142.08,-0.9],[8283,1586,6511,141.77,-1.2],[8308,1570,6530,141.46,-1.3],[8333,1553,6549,141.22,-0.9],[8358,1537,6568,141.0,-0.9],[8384,1520,6587,140.77,-0.9],[8408,1503,6605,140.46,-1.2],[8434,1485,6622,140.19,-1.1],[8459,1467,6640,140.02,-0.7],[8484,1450,6658,139.75,-1.1],[8508,1433,6676,139.51,-1.0],[8533,1416,6694,139.16,-1.4],[8558,1399,6713,138.95,-0.8],[8583,1384,6732,138.88,-0.3],[8608,1365,6749,138.37,-2.0],[8634,1347,6768,138.09,-1.1],[8657,1332,6785,138.04,-0.2],[8682,1316,6804,137.93,-0.4],[8708,1302,6826,137.88,-0.2],[8733,1287,6847,137.79,-0.4],[8758,1273,6867,137.69,-0.4],[8783,1258,6887,137.62,-0.3],[8808,1244,6908,137.35,-1.1],[8833,1233,6930,137.24,-0.5],[8858,1222,6952,137.0,-1.0],[8883,1211,6976,136.78,-0.9],[8908,1201,6998,136.56,-0.9],[8934,1190,7021,136.29,-1.1],[8959,1180,7045,136.1,-0.8],[8984,1170,7068,135.93,-0.7],[9011,1160,7093,135.54,-1.5],[9034,1151,7114,135.34,-0.9],[9060,1141,7137,135.06,-1.1],[9085,1132,7160,134.82,-0.9],[9110,1121,7183,134.44,-1.5],[9134,1112,7206,134.13,-1.2],[9159,1102,7229,133.55,-2.3],[9184,1092,7252,133.37,-0.7],[9209,1082,7274,132.93,-1.8],[9234,1072,7297,132.41,-2.1],[9258,1061,7319,132.14,-1.1],[9283,1051,7342,131.74,-1.6],[9308,1040,7364,131.23,-2.0],[9333,1030,7387,130.75,-1.9],[9361,1019,7412,130.36,-1.4],[9388,1006,7436,129.65,-2.6],[9414,994,7459,129.07,-2.2],[9434,987,7478,128.64,-2.1],[9459,975,7500,128.14,-2.0],[9483,965,7522,127.62,-2.1],[9508,953,7544,126.86,-3.0],[9533,941,7566,126.25,-2.5],[9558,930,7588,125.73,-2.0],[9583,919,7611,125.22,-2.0],[9608,907,7633,124.48,-3.0],[9634,896,7656,123.79,-2.8],[9658,885,7678,123.1,-2.8],[9684,874,7701,122.34,-3.0],[9708,865,7723,121.57,-3.2],[9734,853,7746,120.83,-2.8],[9759,841,7768,119.77,-4.3],[9784,828,7790,118.86,-3.5],[9809,818,7813,117.97,-3.6],[9835,805,7835,116.99,-3.8],[9860,795,7858,115.99,-3.9],[9884,786,7880,115.16,-3.5],[9910,776,7904,114.0,-4.5],[9935,767,7928,113.09,-3.6],[9960,759,7951,112.34,-3.1],[9986,751,7976,111.38,-3.7],[10010,742,7999,110.46,-3.7],[10036,734,8023,109.38,-4.3],[10061,728,8047,107.82,-6.2],[10080,722,8065,106.68,-6.0],[10109,709,8091,106.38,-1.1],[10136,699,8116,105.76,-2.3],[10159,694,8139,108.51,11.9],[10183,685,8161,106.07,-10.2],[10210,676,8187,106.44,1.4],[10236,668,8211,107.39,3.7],[10261,659,8234,108.0,2.4],[10286,651,8258,108.27,1.1],[10311,643,8282,108.84,2.2],[10336,634,8305,109.58,2.9],[10361,624,8328,110.4,3.3],[10387,615,8352,111.54,4.5],[10413,608,8378,112.08,2.1],[10439,600,8402,112.98,3.5],[10465,590,8427,113.56,2.2],[10491,581,8451,114.1,2.1],[10516,574,8475,114.82,2.9],[10541,564,8498,115.46,2.5],[10566,556,8521,116.01,2.2],[10591,546,8545,116.56,2.2],[10616,537,8567,117.04,1.9],[10641,527,8590,117.63,2.4],[10665,519,8614,118.31,2.8],[10690,510,8637,118.88,2.3],[10715,502,8660,119.39,2.1],[10741,494,8685,119.95,2.2],[10765,485,8707,120.67,3.0],[10789,478,8731,121.19,2.1],[10815,471,8755,121.88,2.7],[10840,464,8779,122.51,2.5],[10864,458,8803,122.98,1.9],[10890,452,8827,123.58,2.4],[10914,446,8851,124.17,2.4],[10939,440,8875,124.67,2.0],[10964,433,8900,125.09,1.7],[10989,426,8924,125.28,0.8],[11014,419,8948,125.67,1.5],[11039,411,8971,126.1,1.7],[11065,404,8996,126.59,1.9],[11090,398,9020,126.94,1.4],[11114,391,9044,127.43,2.0],[11140,385,9068,127.98,2.2],[11164,377,9092,128.53,2.3],[11190,369,9116,129.01,1.9],[11214,359,9138,129.65,2.6],[11239,350,9161,130.3,2.6],[11264,341,9184,130.95,2.6],[11289,332,9208,131.37,1.7],[11314,322,9230,131.95,2.3],[11339,312,9253,132.56,2.4],[11364,301,9276,133.23,2.7],[11389,292,9299,133.79,2.2],[11438,273,9345,135.01,2.5],[11464,263,9368,135.44,1.7],[11489,253,9391,136.14,2.8],[11514,243,9414,136.89,3.0],[11540,232,9437,137.63,2.9],[11565,220,9460,138.11,1.9],[11590,209,9482,138.76,2.6],[11615,195,9504,139.28,2.0],[11641,180,9524,139.77,1.9],[11666,164,9543,140.45,2.7],[11692,147,9562,140.97,2.1],[11716,131,9581,141.39,1.7],[11741,114,9600,142.06,2.7],[11767,97,9618,142.76,2.8],[11792,81,9638,143.32,2.2],[11806,72,9648,143.63,2.2]],"swL":[[6108,45],[6020,107],[5930,156],[5845,211],[5798,232],[5638,324],[5595,346],[5528,385],[5441,434],[5283,513],[5208,534],[5181,548],[5064,645],[4978,737],[4905,804],[4871,841],[4764,951],[4729,988],[4637,1078],[4604,1117],[4537,1192],[4417,1317],[4397,1332],[4329,1413],[4259,1485],[4198,1565],[4093,1672],[4001,1761],[3984,1778],[3867,1876],[3795,1948],[3721,2016],[3685,2051],[3574,2158],[3537,2199],[3498,2269],[3439,2353],[3330,2485],[3262,2526],[3219,2546],[3149,2587],[3071,2724],[3032,2823],[2979,2940],[2954,2983],[2887,3090],[2839,3153],[2791,3217],[2710,3349],[2696,3428],[2696,3554],[2696,3578],[2675,3730],[2651,3851],[2645,3896],[2608,3993],[2581,4062],[2542,4189],[2531,4264],[2482,4435],[2476,4497],[2466,4544],[2428,4714],[2412,4753],[2377,4855],[2343,4945],[2306,5040],[2278,5113],[2216,5272],[2197,5317],[2149,5436],[2132,5481],[2077,5626],[2037,5717],[1997,5839],[1988,5861],[1949,5955],[1880,6083],[1853,6126],[1794,6201],[1708,6325],[1681,6364],[1575,6503],[1525,6560],[1441,6648],[1370,6721],[1321,6779],[1245,6879],[1233,6898],[1166,7038],[1128,7131],[1098,7199],[1039,7334],[1018,7374],[959,7495],[901,7603],[880,7649],[816,7783],[769,7870],[736,7974],[725,8021],[669,8088],[662,8182],[600,8347],[586,8358],[549,8491],[512,8585],[464,8732],[451,8775],[425,8899],[388,9013],[365,9092],[329,9179],[302,9245],[263,9342],[221,9431],[167,9518],[70,9629],[64,9638]],"swR":[[6169,59],[6057,124],[5996,163],[5878,226],[5748,310],[5682,346],[5618,378],[5527,432],[5387,501],[5367,512],[5271,549],[5145,626],[5092,676],[5055,710],[4954,814],[4879,892],[4808,962],[4737,1035],[4650,1127],[4631,1143],[4534,1256],[4466,1331],[4369,1419],[4301,1496],[4252,1551],[4208,1610],[4132,1685],[4055,1749],[4005,1802],[3889,1904],[3818,1971],[3762,2022],[3676,2116],[3660,2134],[3588,2210],[3484,2356],[3458,2393],[3414,2467],[3253,2555],[3192,2606],[3149,2650],[3129,2697],[3078,2782],[3039,2881],[2978,3000],[2927,3085],[2883,3158],[2796,3280],[2763,3320],[2720,3456],[2736,3507],[2722,3633],[2717,3684],[2703,3844],[2688,3885],[2643,4009],[2590,4148],[2582,4195],[2555,4316],[2545,4363],[2519,4463],[2493,4640],[2465,4746],[2456,4772],[2419,4867],[2370,4983],[2350,5029],[2312,5121],[2267,5239],[2232,5338],[2203,5400],[2137,5567],[2109,5640],[2060,5754],[2025,5849],[2008,5896],[1949,6041],[1924,6083],[1880,6143],[1792,6259],[1752,6325],[1663,6444],[1631,6486],[1565,6557],[1463,6667],[1431,6708],[1359,6776],[1301,6857],[1239,6958],[1205,7026],[1153,7148],[1115,7233],[1065,7347],[1033,7419],[992,7510],[934,7622],[924,7642],[878,7763],[821,7868],[797,7911],[757,8032],[732,8129],[698,8193],[651,8334],[602,8464],[596,8481],[560,8575],[511,8710],[478,8830],[467,8863],[431,8998],[414,9042],[357,9187],[338,9234],[267,9394],[252,9418],[170,9549],[101,9653],[86,9664]],"junc":[[33,9610],[51,9631],[72,9648],[67,9653],[83,9674],[96,9697]],"pil":[["P02",0,6172,6,161.87,-36.5],["P01",0,6202,38,162.4,41.4],["P03",1037,5243,514,158.94,-19.7],["P04",1088,5189,530,158.51,-29.2],["P05",2033,4554,1240,143.57,30.2],["P06",2105,4513,1294,142.59,33.6],["P08",2987,3892,1924,122.93,36.3],["P07",2988,3848,1878,124.35,-27.8],["P09",4036,3119,2618,118.27,-22.5],["P10",4046,3154,2646,119.09,21.1],["P11",5044,2739,3519,119.59,24.8],["P12",5051,2686,3528,118.01,-28.3],["P13",6037,2469,4476,126.05,-26.9],["P14",6099,2454,4537,127.27,-30.1],["P16",7043,2193,5440,144.08,23.8],["P15",7060,2142,5437,145.03,-24.3],["P18",8059,1740,6346,144.9,21.9],["P17",8065,1699,6326,144.13,-23.6],["P20",9074,1154,7158,135.19,20.1],["P19",9076,1115,7144,135.21,-21.6],["P21",9958,788,7959,112.98,29.7],["P22",10000,772,7999,111.38,28.5],["P23",10884,475,8828,123.5,22.7],["P24",10922,466,8864,124.32,22.6],["P26",11779,108,9643,143.51,24.8],["P25",11798,57,9624,143.89,-27.3]],"pQA":[["P1",-33.0,11.0,-5.0],["P2",26.0,22.0,6.0],["P3",36.0,-8.0,21.0],["P4",39.0,-14.0,0.0],["P5",-2.0,-4.0,-1.0],["P6",-3.0,29.0,1.0],["P7",20.0,-23.0,4.0],["P8",0.0,0.0,0.0],["P9",-3.0,20.0,-4.0],["P10",-27.0,-27.0,28.0],["P11",-21.0,23.0,7.0],["P12",19.0,7.0,4.0],["P13",39.0,-8.0,-13.0],["P14",-18.0,-17.0,-4.0],["P15",19.0,-17.0,-15.0],["P16",6.0,29.0,9.0],["P17",2.0,-30.0,-12.0],["P18",24.0,10.0,6.0],["P19",6.0,49.0,-5.0],["P20",-33.0,-16.0,2.0],["P21",19.0,15.0,18.0],["P22",-6.0,-46.0,2.0],["P23",2.0,-16.0,46.0],["P24",16.0,47.0,-19.0],["P25",-31.0,-11.0,-3.0],["P26",19.0,7.0,5.0]],"culv":[{"n":"Culvert 1 (Lot 1)","ch":3651,"e":3437,"no":2397,"t0":112.986,"t1":113.111,"i0":109.633,"i1":109.737,"clZ":112.474,"note":"DISCREPANCY: Right crew coded 2/2x2, Left crew coded 3*3 BC / 2/3*3BC. Top-to-invert = 3.30-3.35m -> field-verify cell dimensions."},{"n":"Culvert 2 (Lot 1)","ch":5453,"e":2659,"no":3923,"t0":115.513,"t1":115.657,"i0":113.02,"i1":113.075,"clZ":115.424,"note":"Coded 2/3*3 BC both sides. Top-to-invert = 2.53m (check for silting or 2.0-2.2m clear height)."},{"n":"Culvert 3 (Lot 2)","ch":10158,"e":694,"no":8137,"t0":108.468,"t1":108.494,"i0":105.183,"i1":105.309,"clZ":108.174,"note":"Lowest valley on route (invert 105.18-105.31m, L->R drop 0.13m). Top-to-invert = 3.17-3.31m (2/3*3 BC)."}],"util":[["HYDRANT",7,6160,53,10.1],["HYDRANT",7,6160,54,11.3],["HYDRANT",8,6159,53,10.2],["HYDRANT",8,6160,54,11.3],["HT_STAY",16,6150,55,7.2],["HT",17,6151,57,9.8],["HT",64,6102,65,-8.6],["HT",64,6103,66,-6.9],["HT",68,6108,84,10.9],["HT_STAY",68,6108,86,13.0],["HT_STAY",73,6103,87,11.2],["HT",235,5954,151,-8.2],["HT",414,5798,240,-9.7],["HT",596,5640,330,-11.7],["HT",687,5561,374,-11.5],["HT",687,5562,376,-9.7],["HT_STAY",688,5557,369,-18.4],["HT_STAY",695,5554,378,-11.6],["HT_STAY",695,5555,380,-9.3],["HT_STAY",760,5512,438,20.9],["HT_STAY",760,5511,436,19.2],["HT",767,5505,440,19.5],["HT",767,5505,441,20.8],["HT",1308,5052,713,22.2],["HT",1309,5053,714,23.4],["HT_STAY",1317,5045,717,20.2],["HT_STAY",1317,5046,719,22.0],["HT",1662,4807,965,23.9],["HT",1836,4685,1091,24.4],["HT",2018,4559,1223,20.8],["HT",2018,4557,1222,19.2],["HT_STAY",2027,4552,1229,21.0],["HT_STAY",2027,4551,1228,19.0],["HT",2199,4436,1354,21.9],["HT",2451,4265,1538,21.9],["HT",2471,4252,1551,20.6],["HT",2538,4207,1602,15.1],["HT",2626,4146,1667,16.2],["HT",2626,4147,1668,18.2],["HT",3344,3628,2163,22.6],["HT",3344,3629,2164,24.1],["HT_STAY",3344,3623,2158,15.6],["HT",3989,3174,2600,9.9],["HT",4156,3096,2741,13.3],["HT_STAY",4160,3091,2743,9.9],["EP_STAY",4186,3063,2757,-6.7],["EP",4188,3061,2758,-8.5],["HT",4201,3077,2781,16.2],["HT",4248,3057,2822,13.5],["HT",4295,3037,2865,13.1],["HT_STAY",4297,3033,2866,9.2],["HT",4340,3018,2906,10.5],["HT",4386,2998,2947,7.6],["HT",4469,2956,3019,8.3],["HT_STAY",4475,2952,3024,7.9],["HT_STAY",4558,2889,3083,-19.1],["HT_STAY",4558,2890,3084,-17.2],["HT",4565,2887,3090,-17.6],["HT",4565,2885,3090,-19.4],["HT",4589,2898,3127,14.2],["HT",4591,2897,3128,13.4],["HT",4654,2836,3161,-12.6],["HT",5106,2698,3580,-13.3],["HT",5192,2709,3669,9.5],["HT",5637,2576,4089,-11.8],["HT",5804,2563,4256,14.4],["HT",5804,2559,4256,10.9],["HT",5804,2564,4257,16.1],["HT_STAY",5813,2559,4265,12.1],["HT_STAY",5813,2561,4266,14.0],["HT",5836,2551,4287,7.7],["HT",5881,2540,4332,7.6],["HT",5928,2528,4377,8.3],["HT",5960,2523,4409,11.1],["HT",5972,2518,4420,9.0],["HT_STAY",5973,2515,4420,5.8],["HT",6016,2507,4462,7.9],["HT_STAY",6020,2507,4466,7.9],["HT_STAY",11778,99,9635,12.0],["HT",11785,94,9639,11.0]],"enc":[["WALL",0,6166,30,-11.9],["WALL",40,6115,42,-22.0],["WALL",45,6118,56,-8.2],["BD",61,6102,60,-13.3],["BD",65,6098,61,-14.4],["BD",97,6070,79,-12.8],["BD",111,6058,84,-14.5],["BD",186,5994,124,-12.5],["BD",200,5982,131,-12.6],["BD",200,5980,128,-16.5],["BD",4080,3101,2658,-22.4],["BD",4080,3106,2661,-17.0],["BD",4108,3094,2685,-16.9],["BD",4157,3104,2748,23.3],["BD",4164,3093,2749,14.8],["BD",4171,3093,2758,19.6],["BD",4227,3037,2791,-16.6],["BD",4229,3045,2796,-7.3],["BD1",4235,3060,2810,12.3],["BD1",4241,3062,2817,16.4],["BD1",4242,3059,2816,13.0],["BD",4259,3032,2823,-9.7],["BD",4275,3029,2840,-5.0],["BD2",4290,3043,2862,16.8],["BD",4290,3020,2852,-8.4],["BD2",4290,3036,2860,9.8],["BD2",4293,3036,2863,11.5],["BD",4305,3015,2866,-6.7],["BD",4324,3010,2886,-3.7],["BD",4331,3003,2890,-9.5],["BD4",4360,3016,2926,15.7],["BD4",4363,3008,2926,9.3],["BD4",4367,3009,2931,11.6],["BD6",4382,3004,2946,12.7],["BD6",4385,3001,2947,10.3],["BD6",4388,3004,2954,16.0],["BD7",4432,2973,2988,7.0],["BD7",4434,2977,2992,12.8],["BD7",4436,2970,2990,5.3],["BD8",4445,2979,3006,21.3],["BD8",4451,2966,3005,10.5],["BD8",4465,2964,3020,16.1],["BD9",4506,2944,3055,15.7],["BD9",4510,2936,3056,9.3],["BD9",4520,2937,3067,14.9],["BD",4608,2890,3145,19.1],["BD",4616,2882,3149,15.7],["BD",4618,2885,3155,21.5],["BD",5871,2560,4328,25.5],["BD",5881,2547,4334,15.1],["BD",5893,2548,4346,19.3],["BD3",5927,2541,4380,21.0],["BD3",5932,2528,4381,8.8],["BD3",5939,2527,4388,9.7],["BD9",6020,2525,4469,26.7],["BD9",6027,2507,4474,10.0],["BD9",6046,2514,4494,19.7],["CASHEW",10890,446,8826,-5.9],["CASHEW",10914,441,8849,-5.4],["CASHEW",10944,433,8879,-5.9],["FOREST",11204,358,9126,-5.5],["FOREST",11271,333,9189,-6.4],["FOREST",11335,307,9247,-6.8],["FOREST",11660,163,9534,-6.6],["FOREST",11774,87,9619,-7.3]],"bins":[[0,500,22.9,24.1,4.36],[500,1000,19.4,23.4,4.18],[1000,1500,18.9,25.6,3.86],[1500,2000,19.6,23.8,4.1],[2000,2500,20.7,26.3,4.01],[2500,3000,16.4,21.3,3.74],[3000,3500,21.6,25.8,4.23],[3500,4000,17.7,24.9,4.26],[4000,4500,16.5,21.8,4.15],[4500,5000,17.1,23.1,3.26],[5000,5500,21.5,23.2,4.17],[5500,6000,21.9,23.0,4.78],[6000,6500,24.1,25.9,4.6],[6500,7000,19.6,22.0,3.38],[7000,7500,18.6,19.6,3.17],[7500,8000,16.5,19.0,2.92],[8000,8500,16.6,20.1,2.61],[8500,9000,18.3,21.2,3.09],[9000,9500,17.1,19.4,3.32],[9500,10000,19.7,30.8,5.39],[10000,10500,38.6,34.7,5.98],[10500,11000,16.2,26.1,3.8],[11000,11500,13.3,26.3,3.4],[11500,12000,14.0,24.6,3.27]],"steep":[[3615.1,3641.0,5.75,111.11,112.6],[5356.3,5380.3,-6.37,113.69,112.16],[5405.2,5430.4,5.09,113.03,114.31],[5430.4,5455.8,5.02,114.31,115.59],[10035.9,10061.0,-6.2,109.38,107.82],[10061.0,10080.2,-5.95,107.82,106.68],[10136.1,10159.2,11.93,105.76,108.51],[10159.2,10183.2,-10.15,108.51,106.07]]};
+
+const fmtCh = (m) => {
+  const km = Math.floor(m / 1000);
+  const rem = Math.round(m - km * 1000);
+  return `Km ${km}+${String(rem).padStart(3, '0')}`;
+};
+const fmtSide = (off) => `${off >= 0 ? 'R' : 'L'} ${Math.abs(off).toFixed(1)} m`;
+
+// Theme helper
+function theme() {
+  const cs = getComputedStyle(document.documentElement);
+  const get = (k, fb) => (cs.getPropertyValue(k).trim() || fb);
+  return {
+    bg: get('--background', '#111827'),
+    card: get('--card', '#1f2937'),
+    fg: get('--foreground', '#f3f4f6'),
+    muted: get('--muted-foreground', '#9ca3af'),
+    border: get('--border', '#374151'),
+    primary: get('--primary', '#3b82f6'),
+    c1: get('--chart-1', '#3b82f6'),
+    c2: get('--chart-2', '#10b981'),
+    c3: get('--chart-3', '#06b6d4'),
+    warn: get('--warning', '#f59e0b'),
+    err: get('--error', '#ef4444'),
+    ok: get('--success', '#22c55e'),
+  };
+}
+
+// State
+let activeIdx = 0;
+let planView = { cx: 3100, cy: 4850, scale: 0.032 };
+let isDragging = false, dragStart = null;
+const planCanvas = document.getElementById('planCanvas');
+const profCanvas = document.getElementById('profCanvas');
+
+function fitFullCorridor() {
+  const r = planCanvas.getBoundingClientRect();
+  const w = Math.max(200, r.width), h = Math.max(200, r.height);
+  const minE = 0, maxE = 6300, minN = -100, maxN = 9800;
+  const sc = Math.min((w - 50) / (maxE - minE), (h - 40) / (maxN - minN));
+  planView = { cx: (minE + maxE) / 2, cy: (minN + maxN) / 2, scale: sc };
+}
+
+function zoomToWorld(eRel, nRel, spanMeters) {
+  const r = planCanvas.getBoundingClientRect();
+  const sc = Math.min(r.width, r.height) / spanMeters;
+  planView = { cx: eRel, cy: nRel, scale: sc };
+  drawAll();
+}
+
+function worldToPlan(eRel, nRel, w, h) {
+  return [w / 2 + (eRel - planView.cx) * planView.scale, h / 2 - (nRel - planView.cy) * planView.scale];
+}
+function planToWorld(px, py, w, h) {
+  return [planView.cx + (px - w / 2) / planView.scale, planView.cy - (py - h / 2) / planView.scale];
+}
+
+function drawPlan() {
+  const t = theme();
+  const rect = planCanvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  planCanvas.width = Math.round(rect.width * dpr);
+  planCanvas.height = Math.round(rect.height * dpr);
+  const ctx = planCanvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+
+  ctx.fillStyle = t.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle coordinate grid
+  const rawStep = 90 / planView.scale;
+  const pow = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const step = rawStep / pow < 2 ? pow : (rawStep / pow < 5 ? 2 * pow : 5 * pow);
+  const [wLeft, wTop] = planToWorld(0, 0, W, H);
+  const [wRight, wBot] = planToWorld(W, H, W, H);
+  ctx.strokeStyle = t.border;
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let gx = Math.floor(wLeft / step) * step; gx <= wRight; gx += step) {
+    const [x] = worldToPlan(gx, 0, W, H);
+    ctx.moveTo(x, 0); ctx.lineTo(x, H);
+  }
+  for (let gy = Math.floor(wBot / step) * step; gy <= wTop; gy += step) {
+    const [, y] = worldToPlan(0, gy, W, H);
+    ctx.moveTo(0, y); ctx.lineTo(W, y);
+  }
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Swath polygon
+  if (document.getElementById('lyrSwath').checked) {
+    ctx.beginPath();
+    DATA.swL.forEach((p, i) => {
+      const [x, y] = worldToPlan(p[0], p[1], W, H);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    for (let i = DATA.swR.length - 1; i >= 0; i--) {
+      const [x, y] = worldToPlan(DATA.swR[i][0], DATA.swR[i][1], W, H);
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = t.c1;
+    ctx.globalAlpha = 0.16;
+    ctx.fill();
+    ctx.globalAlpha = 0.45;
+    ctx.strokeStyle = t.muted;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // Dakpam T-junction CL
+  ctx.beginPath();
+  DATA.junc.forEach((p, i) => {
+    const [x, y] = worldToPlan(p[0], p[1], W, H);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = t.muted;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Main CL Lot 1 & Lot 2
+  const drawCLSeg = (pred, color) => {
+    ctx.beginPath();
+    let started = false;
+    DATA.cl.forEach((p) => {
+      if (!pred(p[0])) return;
+      const [x, y] = worldToPlan(p[1], p[2], W, H);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+  };
+  drawCLSeg(ch => ch <= 6026, t.c1);
+  drawCLSeg(ch => ch >= 6018, t.c2);
+
+  // Steep sections highlight on plan
+  DATA.cl.forEach((p, i) => {
+    if (i > 0 && Math.abs(p[4]) >= 5.0) {
+      const prev = DATA.cl[i - 1];
+      const [x1, y1] = worldToPlan(prev[1], prev[2], W, H);
+      const [x2, y2] = worldToPlan(p[1], p[2], W, H);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      ctx.strokeStyle = t.err; ctx.lineWidth = 4.5; ctx.stroke();
+    }
+  });
+
+  // Utilities
+  if (document.getElementById('lyrUtil').checked) {
+    ctx.fillStyle = t.warn;
+    DATA.util.forEach(u => {
+      const [x, y] = worldToPlan(u[2], u[3], W, H);
+      if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
+      ctx.beginPath();
+      ctx.arc(x, y, planView.scale > 0.4 ? 4 : 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  // Encumbrances (Buildings red, Forest/Cashew green)
+  if (document.getElementById('lyrEnc').checked) {
+    DATA.enc.forEach(e => {
+      const [x, y] = worldToPlan(e[2], e[3], W, H);
+      if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
+      const isVeg = e[0] === 'FOREST' || e[0] === 'CASHEW';
+      ctx.fillStyle = isVeg ? t.ok : t.err;
+      if (isVeg) {
+        ctx.beginPath(); ctx.arc(x, y, planView.scale > 0.4 ? 4.5 : 3, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const s = planView.scale > 0.4 ? 7 : 4.5;
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      if (planView.scale > 0.8) {
+        ctx.fillStyle = t.fg; ctx.font = '12px ui-monospace, monospace';
+        ctx.fillText(e[0], x + 6, y + 4);
+      }
+    });
+  }
+
+  // Pillars
+  if (document.getElementById('lyrPillars').checked) {
+    ctx.strokeStyle = t.fg;
+    ctx.fillStyle = t.fg;
+    ctx.lineWidth = 1.4;
+    ctx.font = '12px ui-monospace, monospace';
+    DATA.pil.forEach((p, idx) => {
+      const [x, y] = worldToPlan(p[2], p[3], W, H);
+      if (x < -20 || x > W + 20 || y < -20 || y > H + 20) return;
+      ctx.strokeRect(x - 3.5, y - 3.5, 7, 7);
+      if (planView.scale > 0.14 || idx % 2 === 0) {
+        ctx.fillText(p[0], x + 6, y + 4);
+      }
+    });
+  }
+
+  // Culverts (Cyan diamonds)
+  if (document.getElementById('lyrCulv').checked) {
+    ctx.font = '600 12px sans-serif';
+    DATA.culv.forEach((c, i) => {
+      const [x, y] = worldToPlan(c.e, c.no, W, H);
+      if (x < -40 || x > W + 40 || y < -40 || y > H + 40) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = t.c3;
+      ctx.fillRect(-5.5, -5.5, 11, 11);
+      ctx.strokeStyle = t.bg;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-5.5, -5.5, 11, 11);
+      ctx.restore();
+      ctx.fillStyle = t.fg;
+      ctx.fillText(`BC${i + 1}`, x + 9, y + 4);
+    });
+  }
+
+  // Active Synchronized Marker
+  const ap = DATA.cl[activeIdx];
+  if (ap) {
+    const [ax, ay] = worldToPlan(ap[1], ap[2], W, H);
+    ctx.beginPath();
+    ctx.arc(ax, ay, 8, 0, Math.PI * 2);
+    ctx.fillStyle = t.primary;
+    ctx.globalAlpha = 0.25;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = t.primary;
+    ctx.fill();
+    ctx.strokeStyle = t.bg;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // North Arrow & Scale Bar
+  ctx.fillStyle = t.fg;
+  ctx.strokeStyle = t.fg;
+  ctx.font = '600 12px sans-serif';
+  ctx.fillText('N', W - 26, 20);
+  ctx.beginPath();
+  ctx.moveTo(W - 22, 42); ctx.lineTo(W - 22, 24);
+  ctx.lineTo(W - 26, 30); ctx.moveTo(W - 22, 24); ctx.lineTo(W - 18, 30);
+  ctx.lineWidth = 1.5; ctx.stroke();
+
+  const barMeters = step;
+  const barPx = barMeters * planView.scale;
+  ctx.fillStyle = t.card;
+  ctx.globalAlpha = 0.85;
+  ctx.fillRect(10, H - 32, Math.max(barPx + 18, 86), 24);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = t.fg;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(18, H - 14); ctx.lineTo(18 + barPx, H - 14);
+  ctx.moveTo(18, H - 18); ctx.lineTo(18, H - 11);
+  ctx.moveTo(18 + barPx, H - 18); ctx.lineTo(18 + barPx, H - 11);
+  ctx.stroke();
+  ctx.fillStyle = t.fg;
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.fillText(barMeters >= 1000 ? `${barMeters / 1000} km` : `${barMeters} m`, 18, H - 20);
+}
+
+function drawProfile() {
+  const t = theme();
+  const rect = profCanvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  profCanvas.width = Math.round(rect.width * dpr);
+  profCanvas.height = Math.round(rect.height * dpr);
+  const ctx = profCanvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+  const pad = { l: 50, r: 16, t: 18, b: 30 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+
+  ctx.fillStyle = t.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const maxCh = 11810, minZ = 102, maxZ = 166;
+  const xOf = (ch) => pad.l + (ch / maxCh) * pw;
+  const yOf = (z) => pad.t + (1 - (z - minZ) / (maxZ - minZ)) * ph;
+
+  // Grid & axes
+  ctx.strokeStyle = t.border;
+  ctx.fillStyle = t.muted;
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.lineWidth = 1;
+  for (let z = 110; z <= 160; z += 10) {
+    const y = yOf(z);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    ctx.fillText(`${z}m`, 6, y + 4);
+  }
+  for (let ch = 0; ch <= 12000; ch += 2000) {
+    const x = xOf(ch);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
+    ctx.fillText(`${ch / 1000}+000`, Math.max(pad.l, Math.min(W - 56, x - 18)), H - 10);
+  }
+
+  // Lot 1 / Lot 2 boundary line
+  const xLot = xOf(6018);
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = t.muted;
+  ctx.beginPath(); ctx.moveTo(xLot, pad.t); ctx.lineTo(xLot, H - pad.b); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = t.muted;
+  ctx.fillText('Lot 1 | Lot 2 (6+018)', xLot - 62, pad.t + 12);
+
+  // Shaded terrain fill
+  ctx.beginPath();
+  DATA.cl.forEach((p, i) => {
+    const x = xOf(p[0]), y = yOf(p[3]);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(xOf(DATA.cl[DATA.cl.length - 1][0]), H - pad.b);
+  ctx.lineTo(xOf(0), H - pad.b);
+  ctx.closePath();
+  ctx.fillStyle = t.c1;
+  ctx.globalAlpha = 0.12;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // EG Profile lines (Lot 1, Lot 2, Steep >= 5%)
+  for (let i = 1; i < DATA.cl.length; i++) {
+    const a = DATA.cl[i - 1], b = DATA.cl[i];
+    ctx.beginPath();
+    ctx.moveTo(xOf(a[0]), yOf(a[3]));
+    ctx.lineTo(xOf(b[0]), yOf(b[3]));
+    ctx.strokeStyle = Math.abs(b[4]) >= 5.0 ? t.err : (b[0] <= 6018 ? t.c1 : t.c2);
+    ctx.lineWidth = Math.abs(b[4]) >= 5.0 ? 3.2 : 2;
+    ctx.stroke();
+  }
+
+  // Culvert deck-to-invert markers
+  DATA.culv.forEach((c, i) => {
+    const x = xOf(c.ch);
+    const yTop = yOf(c.t1), yInv = yOf(c.i0);
+    ctx.strokeStyle = t.c3;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x, yTop); ctx.lineTo(x, yInv); ctx.stroke();
+    ctx.fillStyle = t.c3;
+    ctx.beginPath(); ctx.arc(x, yInv, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = t.fg;
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText(`BC${i + 1}`, x - 11, yTop - 6);
+  });
+
+  // Active Station Crosshair
+  const ap = DATA.cl[activeIdx];
+  if (ap) {
+    const ax = xOf(ap[0]), ay = yOf(ap[3]);
+    ctx.strokeStyle = t.primary;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(ax, pad.t); ctx.lineTo(ax, H - pad.b); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = t.primary; ctx.fill();
+    ctx.strokeStyle = t.bg; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+}
+
+function updateInspector(idx) {
+  activeIdx = Math.max(0, Math.min(DATA.cl.length - 1, idx));
+  document.getElementById('chSlider').value = activeIdx;
+  const p = DATA.cl[activeIdx];
+  const ch = p[0], e = DATA.E0 + p[1], n = DATA.N0 + p[2], z = p[3], g = p[4];
+  document.getElementById('inspLot').textContent = ch <= 6018 ? 'LOT 1' : 'LOT 2';
+  document.getElementById('inspCh').textContent = fmtCh(ch);
+  document.getElementById('inspZ').textContent = `${z.toFixed(2)} m`;
+  const gEl = document.getElementById('inspG');
+  gEl.textContent = `${g >= 0 ? '+' : ''}${g.toFixed(1)}%`;
+  gEl.style.color = Math.abs(g) >= 5.0 ? 'var(--error)' : 'var(--foreground)';
+  document.getElementById('inspEN').textContent = `${e.toFixed(0)}, ${n.toFixed(0)}`;
+
+  const bin = DATA.bins.find(b => ch >= b[0] && ch < b[1]) || DATA.bins[DATA.bins.length - 1];
+  document.getElementById('inspSwath').textContent = `${bin[2].toFixed(1)} / ${bin[3].toFixed(1)} m`;
+
+  // Nearest pillar
+  let bestPil = DATA.pil[0], bestPd = 1e9;
+  DATA.pil.forEach(pl => {
+    const d = Math.abs(pl[1] - ch);
+    if (d < bestPd) { bestPd = d; bestPil = pl; }
+  });
+  document.getElementById('inspPil').textContent = `${bestPil[0]} (${bestPd}m away, ${fmtSide(bestPil[5])})`;
+
+  // Nearby features +/- 150m
+  const near = [];
+  DATA.culv.forEach(c => { if (Math.abs(c.ch - ch) <= 200) near.push({ tag: c.n, info: `Inv ${c.i0}m / Top ${c.t1}m`, cls: 'var(--chart-3)' }); });
+  DATA.util.forEach(u => { if (Math.abs(u[1] - ch) <= 150) near.push({ tag: u[0], info: `${fmtCh(u[1])} &middot; ${fmtSide(u[4])}`, cls: 'var(--warning)' }); });
+  DATA.enc.forEach(ec => { if (Math.abs(ec[1] - ch) <= 150) near.push({ tag: ec[0], info: `${fmtCh(ec[1])} &middot; ${fmtSide(ec[4])}`, cls: (ec[0] === 'FOREST' || ec[0] === 'CASHEW') ? 'var(--success)' : 'var(--error)' }); });
+
+  const box = document.getElementById('inspNear');
+  if (!near.length) {
+    box.innerHTML = `<div class="text-[var(--muted-foreground)]">Clear rural corridor (&plusmn;150 m)</div>`;
+  } else {
+    box.innerHTML = near.slice(0, 12).map(x =>
+      `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">
+        <span class="font-semibold" style="color:${x.cls}">${x.tag}</span>
+        <span class="font-mono text-[var(--muted-foreground)]">${x.info}</span>
+      </div>`
+    ).join('');
+  }
+  drawAll();
+}
+
+function drawAll() {
+  drawPlan();
+  drawProfile();
+}
+
+// Populate bottom QA tables
+function initTables() {
+  // Culvert cards
+  document.getElementById('culvCards').innerHTML = DATA.culv.map((c, i) => `
+    <div data-e="${c.e}" data-n="${c.no}" data-ch="${c.ch}" class="culv-card p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-[var(--foreground)]">BC${i + 1}: ${c.n}</span>
+        <span class="font-mono text-[var(--chart-3)]">${fmtCh(c.ch)}</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 font-mono tabular-nums pt-1">
+        <div><span class="text-[var(--muted-foreground)] block">Top Z</span>${c.t0.toFixed(2)}–${c.t1.toFixed(2)}</div>
+        <div><span class="text-[var(--muted-foreground)] block">Invert Z</span>${c.i0.toFixed(2)}–${c.i1.toFixed(2)}</div>
+        <div><span class="text-[var(--muted-foreground)] block">Height</span>${(c.t1 - c.i0).toFixed(2)} m</div>
+      </div>
+      <p class="text-[var(--muted-foreground)] leading-snug pt-1">${c.note}</p>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.culv-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const ch = Number(el.dataset.ch);
+      const idx = DATA.cl.reduce((bi, p, i) => Math.abs(p[0] - ch) < Math.abs(DATA.cl[bi][0] - ch) ? i : bi, 0);
+      updateInspector(idx);
+      zoomToWorld(Number(el.dataset.e), Number(el.dataset.n), 280);
+    });
+  });
+
+  // Conflicts table
+  const allConflicts = [
+    ...DATA.util.map(u => ({ kind: 'util', code: u[0], ch: u[1], e: u[2], n: u[3], off: u[4], crit: Math.abs(u[4]) <= 10 })),
+    ...DATA.enc.map(ec => ({ kind: (ec[0] === 'FOREST' || ec[0] === 'CASHEW') ? 'veg' : 'bldg', code: ec[0], ch: ec[1], e: ec[2], n: ec[3], off: ec[4], crit: (ec[0] === 'FOREST' || ec[0] === 'CASHEW') ? true : Math.abs(ec[4]) <= 12 })),
+  ].sort((a, b) => a.ch - b.ch);
+
+  const renderConflicts = (flt) => {
+    const rows = allConflicts.filter(x => flt === 'close' ? x.crit : x.kind === flt);
+    document.getElementById('conflictBody').innerHTML = rows.map(r => `
+      <tr class="hover:bg-[var(--background)] cursor-pointer" data-e="${r.e}" data-n="${r.n}" data-ch="${r.ch}">
+        <td class="p-2">${fmtCh(r.ch)}</td>
+        <td class="p-2 font-semibold">${r.code}</td>
+        <td class="p-2">${fmtSide(r.off)}</td>
+        <td class="p-2">${(DATA.E0 + r.e).toFixed(0)}</td>
+        <td class="p-2">${(DATA.N0 + r.n).toFixed(0)}</td>
+        <td class="p-2">${Math.abs(r.off) <= 8 ? '<span style="color:var(--error)">High (&le;8m)</span>' : (r.crit ? '<span style="color:var(--warning)">Medium</span>' : '<span class="text-[var(--muted-foreground)]">Outer RoW</span>')}</td>
+      </tr>
+    `).join('');
+    document.querySelectorAll('#conflictBody tr').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const ch = Number(tr.dataset.ch);
+        const idx = DATA.cl.reduce((bi, p, i) => Math.abs(p[0] - ch) < Math.abs(DATA.cl[bi][0] - ch) ? i : bi, 0);
+        updateInspector(idx);
+        zoomToWorld(Number(tr.dataset.e), Number(tr.dataset.n), 220);
+      });
+    });
+  };
+  renderConflicts('close');
+  document.querySelectorAll('.flt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.flt-btn').forEach(b => {
+        b.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+        b.classList.add('bg-[var(--background)]');
+      });
+      btn.classList.remove('bg-[var(--background)]');
+      btn.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+      renderConflicts(btn.dataset.flt);
+    });
+  });
+
+  // Swath table
+  document.getElementById('swathBody').innerHTML = DATA.bins.map(b => {
+    const warn = b[2] < 14 || b[3] < 14;
+    const lPct = Math.min(50, (b[2] / 40) * 50);
+    const rPct = Math.min(50, (b[3] / 40) * 50);
+    return `
+      <tr class="hover:bg-[var(--background)]">
+        <td class="p-2">${fmtCh(b[0])} – ${fmtCh(b[1])}</td>
+        <td class="p-2" style="${b[2] < 14 ? 'color:var(--warning);font-weight:600' : ''}">${b[2].toFixed(1)}</td>
+        <td class="p-2" style="${b[3] < 14 ? 'color:var(--warning);font-weight:600' : ''}">${b[3].toFixed(1)}</td>
+        <td class="p-2">${(b[2] + b[3]).toFixed(1)} ${warn ? '(!)' : ''}</td>
+        <td class="p-2 w-44">
+          <div class="relative h-3 bg-[var(--background)] rounded overflow-hidden border border-[var(--border)]">
+            <div class="absolute top-0 bottom-0" style="right:50%;width:${lPct}%;background:${b[2] < 14 ? 'var(--warning)' : 'var(--chart-1)'};opacity:0.7"></div>
+            <div class="absolute top-0 bottom-0" style="left:50%;width:${rPct}%;background:${b[3] < 14 ? 'var(--warning)' : 'var(--chart-2)'};opacity:0.7"></div>
+            <div class="absolute top-0 bottom-0 left-1/2 w-px bg-[var(--foreground)]"></div>
+          </div>
+        </td>
+        <td class="p-2">${b[4].toFixed(2)}</td>
+      </tr>`;
+  }).join('');
+
+  // Pillar QA table
+  const pilByNum = {};
+  DATA.pil.forEach(p => { pilByNum[Number(p[0].slice(1))] = p; });
+  document.getElementById('pillarBody').innerHTML = DATA.pQA.map((q, idx) => {
+    const p = pilByNum[idx + 1] || ['P' + (idx + 1), 0, 0, 0, 0, 0];
+    const hi = (v) => Math.abs(v) > 25 ? 'color:var(--warning);font-weight:600' : '';
+    return `
+      <tr class="hover:bg-[var(--background)] cursor-pointer" data-e="${p[2]}" data-n="${p[3]}" data-ch="${p[1]}">
+        <td class="p-2 font-semibold">GHA_WD_22_${String(idx + 1).padStart(2, '0')}</td>
+        <td class="p-2">${fmtCh(p[1])}</td>
+        <td class="p-2">${fmtSide(p[5])}</td>
+        <td class="p-2">${p[4].toFixed(2)}</td>
+        <td class="p-2" style="${hi(q[1])}">${q[1] >= 0 ? '+' : ''}${q[1].toFixed(1)}</td>
+        <td class="p-2" style="${hi(q[2])}">${q[2] >= 0 ? '+' : ''}${q[2].toFixed(1)}</td>
+        <td class="p-2" style="${hi(q[3])}">${q[3] >= 0 ? '+' : ''}${q[3].toFixed(1)}</td>
+      </tr>`;
+  }).join('');
+  document.querySelectorAll('#pillarBody tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      const ch = Number(tr.dataset.ch);
+      const idx = DATA.cl.reduce((bi, p, i) => Math.abs(p[0] - ch) < Math.abs(DATA.cl[bi][0] - ch) ? i : bi, 0);
+      updateInspector(idx);
+      zoomToWorld(Number(tr.dataset.e), Number(tr.dataset.n), 250);
+    });
+  });
+}
+
+// Interactions
+const spots = {
+  full: () => { fitFullCorridor(); drawAll(); },
+  wulensi: () => { updateInspector(0); zoomToWorld(6140, 60, 260); },
+  culv1: () => { updateInspector(142); zoomToWorld(3437, 2397, 260); },
+  village: () => { updateInspector(168); zoomToWorld(3015, 2900, 480); },
+  culv2: () => { updateInspector(214); zoomToWorld(2659, 3923, 260); },
+  lot6: () => { updateInspector(236); zoomToWorld(2498, 4466, 360); },
+  culv3: () => { updateInspector(402); zoomToWorld(694, 8137, 320); },
+  dakpam: () => { updateInspector(467); zoomToWorld(72, 9648, 260); },
+};
+
+document.querySelectorAll('.spot-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.spot-btn').forEach(b => {
+      b.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+      b.classList.add('bg-[var(--background)]');
+    });
+    btn.classList.remove('bg-[var(--background)]');
+    btn.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]');
+    spots[btn.dataset.spot]();
+  });
+});
+
+['lyrSwath', 'lyrPillars', 'lyrCulv', 'lyrUtil', 'lyrEnc'].forEach(id =>
+  document.getElementById(id).addEventListener('change', drawPlan)
+);
+document.getElementById('zoomIn').addEventListener('click', () => { planView.scale *= 1.5; drawPlan(); });
+document.getElementById('zoomOut').addEventListener('click', () => { planView.scale /= 1.5; drawPlan(); });
+document.getElementById('resetView').addEventListener('click', () => { fitFullCorridor(); drawPlan(); });
+document.getElementById('chSlider').addEventListener('input', (e) => updateInspector(Number(e.target.value)));
+
+// Plan pan/zoom/hover
+planCanvas.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  dragStart = { x: e.clientX, y: e.clientY, cx: planView.cx, cy: planView.cy };
+});
+window.addEventListener('mouseup', () => { isDragging = false; });
+planCanvas.addEventListener('mousemove', (e) => {
+  const r = planCanvas.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  if (isDragging && dragStart) {
+    planView.cx = dragStart.cx - (e.clientX - dragStart.x) / planView.scale;
+    planView.cy = dragStart.cy + (e.clientY - dragStart.y) / planView.scale;
+    drawPlan();
+    return;
+  }
+  const [we, wn] = planToWorld(px, py, r.width, r.height);
+  document.getElementById('planCoords').textContent = `E: ${(DATA.E0 + we).toFixed(0)} , N: ${(DATA.N0 + wn).toFixed(0)}`;
+  // Snap to nearest CL station if cursor within 22px
+  let best = -1, bestPx = 22;
+  DATA.cl.forEach((p, i) => {
+    const [sx, sy] = worldToPlan(p[1], p[2], r.width, r.height);
+    const d = Math.hypot(sx - px, sy - py);
+    if (d < bestPx) { bestPx = d; best = i; }
+  });
+  if (best !== -1 && best !== activeIdx) updateInspector(best);
+});
+planCanvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const r = planCanvas.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  const [we, wn] = planToWorld(px, py, r.width, r.height);
+  const factor = e.deltaY < 0 ? 1.25 : 0.8;
+  planView.scale = Math.max(0.015, Math.min(8, planView.scale * factor));
+  planView.cx = we - (px - r.width / 2) / planView.scale;
+  planView.cy = wn + (py - r.height / 2) / planView.scale;
+  drawPlan();
+}, { passive: false });
+
+// Profile hover & click
+const profPick = (e, shouldZoom) => {
+  const r = profCanvas.getBoundingClientRect();
+  const px = e.clientX - r.left;
+  const ch = Math.max(0, Math.min(11810, ((px - 50) / (r.width - 66)) * 11810));
+  let best = 0, bd = 1e9;
+  DATA.cl.forEach((p, i) => { const d = Math.abs(p[0] - ch); if (d < bd) { bd = d; best = i; } });
+  updateInspector(best);
+  if (shouldZoom) {
+    const p = DATA.cl[best];
+    zoomToWorld(p[1], p[2], 320);
+  }
+};
+profCanvas.addEventListener('mousemove', (e) => profPick(e, false));
+profCanvas.addEventListener('click', (e) => profPick(e, true));
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('border-[var(--primary)]', 'text-[var(--foreground)]');
+      b.classList.add('border-transparent', 'text-[var(--muted-foreground)]');
+    });
+    btn.classList.remove('border-transparent', 'text-[var(--muted-foreground)]');
+    btn.classList.add('border-[var(--primary)]', 'text-[var(--foreground)]');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+  });
+});
+
+window.addEventListener('resize', drawAll);
+window.addEventListener('themechange', drawAll);
+
+// Init
+initTables();
+fitFullCorridor();
+updateInspector(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+file,line,orig_pid,new_pid,orig_code,new_code,action,reason
+ALL PILLARS.csv,1,10001,50001,GHA WD 22 1,GHA_WD_22_01,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,2,10002,50002,GHA WD 22 2,GHA_WD_22_02,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,3,10264,50003,GHA WD 22 3,GHA_WD_22_03,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,4,10284,50004,GHA WD 22 4,GHA_WD_22_04,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,5,10511,50005,GHA WD 22 5,GHA_WD_22_05,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,6,10530,50006,GHA WD 22 6,GHA_WD_22_06,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,7,10000,50007,GHA WD 22 7,GHA_WD_22_07,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,8,8,50008,GHA WD 22 8,GHA_WD_22_08,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,9,10984,50009,GHA WD 22 9,GHA_WD_22_09,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,10,10985,50010,GHA WD 22 10,GHA_WD_22_10,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,11,11236,50011,GHA WD 22 11,GHA_WD_22_11,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,12,11235,50012,GHA WD 22 12,GHA_WD_22_12,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,13,11038,50013,GHA WD 22 13,GHA_WD_22_13,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,14,11039,50014,GHA WD 22 14,GHA_WD_22_14,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,15,11461,50015,GHA WD 22 15,GHA_WD_22_15,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,16,11462,50016,GHA WD 22 16,GHA_WD_22_16,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,17,11462,50017,GHA WD 22 17,GHA_WD_22_17,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,18,11461,50018,GHA WD 22 18,GHA_WD_22_18,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,19,3726,50019,GHA WD 22 19,GHA_WD_22_19,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,20,3727,50020,GHA WD 22 20,GHA_WD_22_20,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,21,3917,50021,GHA WD  22 21,GHA_WD_22_21,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,22,3918,50022,GHA WD  22 22,GHA_WD_22_22,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,23,3771,50023,GHA WD 22  23,GHA_WD_22_23,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,24,3770,50024,GHA WD 22  24,GHA_WD_22_24,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,25,4373,50025,GHA WD 22 25,GHA_WD_22_25,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+ALL PILLARS.csv,26,4374,50026,GHA WD 22 26,GHA_WD_22_26,RENUMBERED_AND_CLEANED,Assigned unique Pillar PID (50001-50026) to resolve duplicate 11461/11462; Standardized pillar ID naming and removed extra whitespace
+WULENSI - DAKPAM ROAD LOT 1.csv,1,104,104,RR0+00,RR 0+000,CODE_FIXED,Standardized chainage format (0+00 -> 0+000)
+WULENSI - DAKPAM ROAD LOT 1.csv,11,114,114,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,25,128,128,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,26,129,129,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,56,159,159,RR200,RR 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,97,200,200,RR400,RR 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,148,251,251,RR0+600,RR 0+600,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,175,278,278,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,176,279,279,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,252,355,EXCLUDED,GHA WD 22  3,GHA_WD_22_03,REMOVED_DUPLICATE_PILLAR,Obs 1 duplicate of GHA_WD_22_03 (0.018m from averaged coordinate in ALL PILLARS.csv PID 50003)
+WULENSI - DAKPAM ROAD LOT 1.csv,306,411,411,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,307,412,412,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,327,432,432,RR1+400,RR 1+400,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,376,481,481,RR1+)60,RR 1+600,CODE_FIXED,Fixed keyboard typo '1+)60' -> '1+600' (verified near Km 1+631)
+WULENSI - DAKPAM ROAD LOT 1.csv,416,521,521,RR800,RR 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,468,573,573,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,469,574,574,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,475,580,580,RR2+100,RR 2+100,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,496,604,604,RR200,RR 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,634,742,742,RR800,RR 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,673,781,781,RR3+000,RR 3+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,770,878,878,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,815,923,923,RR3+600,RR 3+600,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,837,945,945,BOX CUL 2/2×2,BC_2x2x2,CODE_FIXED,Replaced non-UTF-8 '×' (0xD7) and standardized culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,838,946,946,BOX CUL 2/2×2,BC_2x2x2,CODE_FIXED,Replaced non-UTF-8 '×' (0xD7) and standardized culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,839,947,947,BOX CUL 2/2×2 INV,BC_2x2x2_INV,CODE_FIXED,Replaced non-UTF-8 '×' (0xD7) and standardized culvert invert code
+WULENSI - DAKPAM ROAD LOT 1.csv,863,971,971,RR800,RR 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,900,1008,1008,RR4+000,RR 4+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,951,1061,1061,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,968,1078,1078,RR4+250,RR 4+250,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,993,1107,1107,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1037,1151,1151,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1086,1200,1200,RR700,RR 700,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1113,1227,1227,RR800,RR 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1143,1257,1257,RR5+000,RR 5+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1178,1295,1295,RR200,RR 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1240,1357,1357,2/3*3 BOX CULVER'S INV,BC_2x3x3_INV,CODE_FIXED,Standardized culvert invert code
+WULENSI - DAKPAM ROAD LOT 1.csv,1241,1358,1358,2/3*3 BOX CULVER'S,BC_2x3x3,CODE_FIXED,Standardized culvert code (removed apostrophe/asterisk)
+WULENSI - DAKPAM ROAD LOT 1.csv,1242,1359,1359,2/3*3 BOX CULVER'S,BC_2x3x3,CODE_FIXED,Standardized culvert code (removed apostrophe/asterisk)
+WULENSI - DAKPAM ROAD LOT 1.csv,1324,1441,1441,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1325,1442,1442,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1364,1481,1481,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1378,1495,1495,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1383,10004,10004,CL0+000,CL 0+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1384,10005,10005,RL0+000,RL 0+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1439,10060,10060,CL200,CL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1440,10061,10061,RL200,RL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1487,10108,10108,CL400,CL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1488,10109,10109,RL400,RL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1540,10161,10161,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1541,10162,10162,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1560,10181,10181,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1563,10184,10184,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1564,10185,10185,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,1619,10240,10240,CL900,CL 900,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1620,10241,10241,RL900,RL 900,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1637,10258,10258,CL1+000,CL 1+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1638,10259,10259,RL1+000,RL 1+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1711,10334,10334,CL300,CL 300,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1712,10335,10335,RL300,RL 300,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1734,10357,10357,CL400,CL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1735,10358,10358,RL400,RL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1758,10381,10381,GL,CL,CODE_FIXED,Fixed miscoded GL -> CL (missing station between CL 10369 and CL500 10382)
+WULENSI - DAKPAM ROAD LOT 1.csv,1759,10382,10382,CL500,CL 500,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1760,10383,10383,RL500,RL 500,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1785,10408,10408,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1786,10409,10409,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1813,10436,10436,RL800,RL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1814,10437,10437,CL800,CL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1861,10484,10484,CL2+000,CL 2+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,1928,10553,10553,CL300,CL 300,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1929,10554,10554,RL300,RL 300,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1954,10579,10579,CL400,CL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,1955,10580,10580,RL400,RL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2006,10631,10631,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2007,10632,10632,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2057,10682,10682,CL800,CL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2058,10683,10683,RL800,RL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2106,10731,10731,CL3+000,CL 3+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,2107,10732,10732,RL3+000,RL 3+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,2154,10779,10779,CL200,CL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2155,10780,10780,RL200,RL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2205,10830,10830,CL400,CL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2206,10831,10831,RL400,RL 400,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2256,10881,10881,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2257,10882,10882,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2275,10900,10900,3*3 BC INV,BC_3x3_INV,CODE_FIXED,Standardized box culvert invert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2276,10901,10901,3*3 BC,BC_3x3,CODE_FIXED,Standardized box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2277,10902,10902,3*3 BC,BC_3x3,CODE_FIXED,Standardized box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2278,10903,10903,2/3*3BC,BC_2x3x3,CODE_FIXED,Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2299,10924,10924,CL800,CL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2300,10925,10925,RL800,RL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2406,11033,11033,EP STAY,EP_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,2479,11110,11110,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,2480,11111,11111,HT STAY,HT_STAY,CODE_FIXED,Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 1.csv,2489,11120,11120,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2490,11121,11121,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2539,11170,11170,CL800,CL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2540,11171,11171,RL800,RL 800,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2590,11221,11221,RL5+000,RL 5+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,2591,11222,11222,CL5+000,CL 5+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,2639,11272,11272,RL200,RL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2640,11273,11273,CL200,CL 200,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2701,11334,11334,2/3*3BC INV,BC_2x3x3_INV,CODE_FIXED,Standardized double 3x3 box culvert invert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2702,11335,11335,2/3*3BC,BC_2x3x3,CODE_FIXED,Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2703,11336,11336,2/3*3BC,BC_2x3x3,CODE_FIXED,Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2704,11337,11337,2/3*3BC,BC_2x3x3,CODE_FIXED,Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 1.csv,2730,11363,11363,CL600,CL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2731,11364,11364,RL600,RL 600,CODE_FIXED,Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 1.csv,2821,11454,11454,CL6+000,CL 6+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 1.csv,2822,11455,11455,RL6+000,RL 6+000,CODE_FIXED,Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,134,244,20244,RR6+550,RR 6+550,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,150,260,20260,RR600,RR 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,187,297,20297,RR800,RR 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,233,343,20343,RR7+000,RR 7+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,278,390,20390,RR200,RR 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,354,466,20466,RR600,RR 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,401,513,20513,RR800,RR 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,449,561,20561,RR 9+00,RR 8+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed 1-km typo 'RR 9+00' -> 'RR 8+000' (verified at Km 8+035)
+WULENSI - DAKPAM ROAD LOT 2.csv,495,607,20607,RR200,RR 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,599,711,20711,RR9+700.,RR 8+700,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed 1-km typo & trailing dot 'RR9+700.' -> 'RR 8+700' (verified at Km 8+733)
+WULENSI - DAKPAM ROAD LOT 2.csv,621,733,20733,RR9+800,RR 8+800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed 1-km typo 'RR9+800' -> 'RR 8+800' (verified at Km 8+833)
+WULENSI - DAKPAM ROAD LOT 2.csv,662,774,20774,RR9+00,RR 9+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized chainage format (9+00 -> 9+000)
+WULENSI - DAKPAM ROAD LOT 2.csv,663,775,20775,CL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded CL -> GL (right-side ground shots stepping out from RR9+00)
+WULENSI - DAKPAM ROAD LOT 2.csv,664,776,20776,CL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded CL -> GL (right-side ground shots stepping out from RR9+00)
+WULENSI - DAKPAM ROAD LOT 2.csv,665,777,20777,CL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded CL -> GL (right-side ground shots stepping out from RR9+00)
+WULENSI - DAKPAM ROAD LOT 2.csv,896,1016,21016,RR10+000,RR 10+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,926,1046,21046,BOX CULVERT INV,BC_INV,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized box culvert invert code
+WULENSI - DAKPAM ROAD LOT 2.csv,945,1065,21065,RR200,RR 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1002,1122,21122,RR10+400,RR 10+400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1058,1178,21178,RR600,RR 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1219,1339,21339,RR200,RR 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1228,1348,21348,RR THICK,RR_THICK,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized whitespace and excluded from EG_SURFACE_* CSVs (91mm drop over 0.13m from RR 21347)
+WULENSI - DAKPAM ROAD LOT 2.csv,1255,1375,21375,RR400,RR 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1320,1442,21442,HT STAY,HT_STAY,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized underscore for Civil 3D Description Key
+WULENSI - DAKPAM ROAD LOT 2.csv,1331,3003,23003,CL6+000,CL 6+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1332,3004,23004,RL6+000,RL 6+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1434,3106,23106,RL400,RL 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1435,3107,23107,CL400,CL 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1483,3155,23155,RL600,RL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1484,3156,23156,CL600,CL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1531,3203,23203,RL800,RL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1532,3204,23204,CL800,CL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1582,3254,23254,RL7+000,RL 7+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1583,3255,23255,CL7+000,CL 7+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1625,3299,23299,CL200,CL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1626,3300,23300,RL200,RL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1673,3347,23347,CL400,CL 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1674,3348,23348,RL400,RL 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1718,3392,23392,CL600,CL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1719,3393,23393,RL600,RL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1763,3437,23437,CL800,CL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1764,3438,23438,RL800,RL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1810,3484,23484,CL8+000,CL 8+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1811,3485,23485,RL8+000,RL 8+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,1928,3602,23602,CL,RL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Swapped CL -> RL near Km 8+533 (resolves EX_ROAD_CL x EX_ROAD_RL crossing)
+WULENSI - DAKPAM ROAD LOT 2.csv,1929,3603,23603,RL,CL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Swapped RL -> CL near Km 8+533 (resolves EX_ROAD_CL x EX_ROAD_RL crossing)
+WULENSI - DAKPAM ROAD LOT 2.csv,1931,3605,23605,GL,RL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded GL -> RL (2.57m left of CL 23604 at Km 8+558)
+WULENSI - DAKPAM ROAD LOT 2.csv,1989,3663,23663,CL800,CL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,1990,3664,23664,RL800,RL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2035,3709,23709,CL9+000,CL 9+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2036,3710,23710,RL9+000,RL 9+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2080,3756,23756,RL200,RL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2081,3757,23757,CL200,CL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2169,3849,23849,RL600,RL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2170,3850,23850,CL600,CL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2246,3928,23928,CL10+000,CL 10+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2247,3929,23929,RL10+000,RL 10+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2282,3964,23964,2/3*3BC INV,BC_2x3x3_INV,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized double 3x3 box culvert invert code
+WULENSI - DAKPAM ROAD LOT 2.csv,2283,3965,23965,2/3*3BC,BC_2x3x3,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 2.csv,2284,3966,23966,2/3*3BC,BC_2x3x3,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 2.csv,2285,3967,23967,2/3*3BC,BC_2x3x3,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 2.csv,2286,3968,23968,2/3*3BC,BC_2x3x3,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Standardized double 3x3 box culvert code
+WULENSI - DAKPAM ROAD LOT 2.csv,2314,3996,23996,CL200,CL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2315,3997,23997,RL200,RL 200,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2413,4095,24095,RL600,RL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2414,4096,24096,CL600,CL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2449,4131,24131,RL800,RL 800,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2461,4143,24143,RL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded RL -> GL (left-side ground shots stepping 4.3-11.1m out from RL 4142)
+WULENSI - DAKPAM ROAD LOT 2.csv,2462,4144,24144,RL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded RL -> GL (left-side ground shots stepping 4.3-11.1m out from RL 4142)
+WULENSI - DAKPAM ROAD LOT 2.csv,2463,4145,24145,RL,GL,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed miscoded RL -> GL (left-side ground shots stepping 4.3-11.1m out from RL 4142)
+WULENSI - DAKPAM ROAD LOT 2.csv,2488,4170,24170,CL11+000,CL 11+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2489,4171,24171,RL11+000,RL 11+000,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and chainage
+WULENSI - DAKPAM ROAD LOT 2.csv,2575,4257,24257,RL400,RL 400,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2595,4277,24277,CL500,CL 500,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2596,4278,24278,RL500,RL 500,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2619,4301,24301,CL600,CL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2620,4302,24302,RL600,RL 600,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Normalized space between road code and sub-km tag
+WULENSI - DAKPAM ROAD LOT 2.csv,2625,4307,24307,FORES,FOREST,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Fixed typo 'FORES' -> 'FOREST'
+WULENSI - DAKPAM ROAD LOT 2.csv,2654,4336,24336,CL765,CL 11+765,CODE_FIXED_AND_OFFSET,PID +20000 to prevent Lot 1 collision; Expanded junction chainage tag 'CL765' -> 'CL 11+765'

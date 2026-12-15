@@ -1,0 +1,28 @@
+(defun c:FIXDXFSCALE ( / ss i ent)
+  ;; 1. Restore INSUNITS to 6 (Meters) so DXF inserts at 1:1
+  (setvar "INSUNITS" 6)
+  (setvar "MSLTSCALE" 1)
+  ;; 2. Thaw EX_* layers so all 1000x-scaled DXF objects can be removed cleanly
+  (command "_.-LAYER" "_T" "EX_*" "")
+  ;; 3. Erase all 1000x-scaled EX_* DXF entities (leaves all 5,541 COGO points & EG untouched)
+  (if (setq ss (ssget "_X" '((8 . "EX_*"))))
+    (progn
+      (setq i 0)
+      (repeat (sslength ss)
+        (entdel (ssname ss i))
+        (setq i (1+ i))
+      )
+      (princ (strcat "\n[OK] Removed " (itoa (sslength ss)) " 1000x-scaled EX_* DXF objects."))
+    )
+  )
+  ;; 4. Erase stray MTEXT on layer 0 ("380900,446350")
+  (if (setq ss (ssget "_X" '((0 . "MTEXT") (8 . "0") (1 . "380900,446350"))))
+    (progn
+      (entdel (ssname ss 0))
+      (princ "\n[OK] Removed stray MTEXT at (2802, 13763).")
+    )
+  )
+  (princ "\n[OK] INSUNITS set to 6 (Meters). Ready to re-INSERT EXISTING_ROAD_BREAKLINES.dxf at 1:1!\n")
+  (princ)
+)
+FIXDXFSCALE

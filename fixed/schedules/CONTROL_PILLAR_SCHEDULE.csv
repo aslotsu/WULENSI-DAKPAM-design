@@ -1,0 +1,27 @@
+No.,Pillar ID,C3D PID,Intervisible Pair,Lot,P&P Sheet (1:1000),Approx. Chainage,Offset from EX CL,Easting (m),Northing (m),Elevation Z (m),Obs1-Obs2 Spread dE/dN/dZ (mm),QA Status & Field Action
+1,GHA_WD_22_01,50001,Pair 01,Lot 1,PP-01,Km 0+000.0,41.35 m R,384002.315,441537.709,162.401,33 / 11 / 5,OK for design — spirit-level traverse required prior to construction setting-out
+2,GHA_WD_22_02,50002,Pair 01,Lot 1,PP-01,Km 0+000.0,36.45 m L,383971.936,441505.835,161.868,26 / 22 / 6,OK for design — spirit-level traverse required prior to construction setting-out
+3,GHA_WD_22_03,50003,Pair 02,Lot 1,PP-03,Km 1+037.3,19.66 m L,383043.178,442014.293,158.94,36 / 8 / 21,OK (averaged; redundant Obs 1 PID 355 removed from Lot 1) — spirit-level prior to construction
+4,GHA_WD_22_04,50004,Pair 02,Lot 1,PP-03,Km 1+087.7,29.22 m L,382988.787,442030.26,158.513,39 / 14 / 0,OK for design — spirit-level traverse required prior to construction setting-out
+5,GHA_WD_22_05,50005,Pair 03,Lot 1,PP-05,Km 2+033.0,30.16 m R,382353.994,442739.735,143.573,2 / 4 / 1,OK for design — spirit-level traverse required prior to construction setting-out
+6,GHA_WD_22_06,50006,Pair 03,Lot 1,PP-05,Km 2+105.0,33.65 m R,382313.118,442793.999,142.591,3 / 29 / 1,OK for design — spirit-level traverse required prior to construction setting-out
+7,GHA_WD_22_07,50007,Pair 04,Lot 1,PP-06,Km 2+987.5,27.76 m L,381647.472,443378.025,124.347,20 / 23 / 4,OK for design — spirit-level traverse required prior to construction setting-out
+8,GHA_WD_22_08,50008,Pair 04,Lot 1,PP-06,Km 2+987.2,36.26 m R,381692.513,443423.523,122.926,0 / 0 / 0,CHECK: Single obs duplicated in Excel (no independent Obs 2) — verify & spirit-level before setting-out
+9,GHA_WD_22_09,50009,Pair 05,Lot 1,PP-09,Km 4+036.4,22.46 m L,380919.016,444118.171,118.272,3 / 20 / 4,OK for design — spirit-level traverse required prior to construction setting-out
+10,GHA_WD_22_10,50010,Pair 05,Lot 1,PP-09,Km 4+045.5,21.06 m R,380953.643,444146.042,119.09,27 / 27 / 28,OK for design — spirit-level traverse required prior to construction setting-out
+11,GHA_WD_22_11,50011,Pair 06,Lot 1,PP-11,Km 5+043.7,24.75 m R,380538.617,445019.433,119.594,21 / 23 / 7,OK for design — spirit-level traverse required prior to construction setting-out
+12,GHA_WD_22_12,50012,Pair 06,Lot 1,PP-11,Km 5+050.9,28.34 m L,380485.772,445028.303,118.008,19 / 7 / 4,OK for design — spirit-level traverse required prior to construction setting-out
+13,GHA_WD_22_13,50013,Pair 07,Lot 2,PP-13,Km 6+037.2,26.88 m L,380269.34,445976.461,126.053,39 / 8 / 13,OK for design — spirit-level traverse required prior to construction setting-out
+14,GHA_WD_22_14,50014,Pair 07,Lot 2,PP-13,Km 6+099.3,30.08 m L,380253.993,446036.679,127.268,18 / 17 / 4,OK for design — spirit-level traverse required prior to construction setting-out
+15,GHA_WD_22_15,50015,Pair 08,Lot 2,PP-15,Km 7+060.2,24.26 m L,379941.675,446937.078,145.035,19 / 17 / 15,OK for design — spirit-level traverse required prior to construction setting-out
+16,GHA_WD_22_16,50016,Pair 08,Lot 2,PP-15,Km 7+043.1,23.78 m R,379992.733,446939.628,144.082,6 / 29 / 9,OK for design — spirit-level traverse required prior to construction setting-out
+17,GHA_WD_22_17,50017,Pair 09,Lot 2,PP-17,Km 8+065.2,23.56 m L,379498.779,447825.84,144.131,2 / 30 / 12,OK for design — spirit-level traverse required prior to construction setting-out
+18,GHA_WD_22_18,50018,Pair 09,Lot 2,PP-17,Km 8+059.0,21.94 m R,379540.267,447845.499,144.903,24 / 10 / 6,OK for design — spirit-level traverse required prior to construction setting-out
+19,GHA_WD_22_19,50019,Pair 10,Lot 2,PP-19,Km 9+075.9,21.56 m L,378915.152,448643.832,135.214,6 / 49 / 5,NOTE: Horizontal spread 49 mm — verify traverse & spirit-level prior to construction
+20,GHA_WD_22_20,50020,Pair 10,Lot 2,PP-19,Km 9+074.1,20.15 m R,378954.243,448658.495,135.186,33 / 16 / 2,OK for design — spirit-level traverse required prior to construction setting-out
+21,GHA_WD_22_21,50021,Pair 11,Lot 2,PP-20,Km 9+958.0,29.73 m R,378587.487,449459.208,112.978,19 / 15 / 18,OK for design — spirit-level traverse required prior to construction setting-out
+22,GHA_WD_22_22,50022,Pair 11,Lot 2,PP-21,Km 10+000.2,28.54 m R,378572.414,449499.184,111.383,6 / 46 / 2,NOTE: Horizontal spread 46 mm — verify traverse & spirit-level prior to construction
+23,GHA_WD_22_23,50023,Pair 12,Lot 2,PP-22,Km 10+884.2,22.74 m R,378275.055,450327.995,123.495,2 / 16 / 46,WARN: Max vertical spread (dZ=46 mm) — spirit-level traverse required prior to construction
+24,GHA_WD_22_24,50024,Pair 12,Lot 2,PP-22,Km 10+922.0,22.61 m R,378265.955,450364.003,124.323,16 / 47 / 19,NOTE: Horizontal spread 47 mm — verify traverse & spirit-level prior to construction
+25,GHA_WD_22_25,50025,Pair 13,Lot 2,PP-24,Km 11+797.7,27.33 m L,377856.633,451124.283,143.893,31 / 11 / 3,OK for design — spirit-level traverse required prior to construction setting-out
+26,GHA_WD_22_26,50026,Pair 13,Lot 2,PP-24,Km 11+778.9,24.77 m R,377908.45,451143.253,143.512,19 / 7 / 5,OK for design — spirit-level traverse required prior to construction setting-out

@@ -1,0 +1,26 @@
+# AutoCAD / Civil 3D locks, backups, temp & diagnostic logs
+*.dwl
+*.dwl2
+*.bak
+*.sv$
+*.ac$
+*.err
+*.log
+ErrorReports/
+
+# Microsoft Office temp lock files
+~$*
+
+# GIS / Raster auxiliary & pyramid caches
+*.tif.aux.xml
+*.ovr
+*.tfw.aux.xml
+
+# OS / macOS / Python artifacts
+._*
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.venv/

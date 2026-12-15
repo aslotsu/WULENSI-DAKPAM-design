@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Culvert_1",
+        "chainage": "Km 3+651",
+        "code": "BC_2x2x2 / BC_2x3x3 (verify)",
+        "E_25000": 381237.075,
+        "N_25000": 443897.04,
+        "top_Z": 113.111,
+        "inv_hi_Z": 109.737,
+        "inv_lo_Z": 109.633,
+        "surveyed_flow": "R (NE) -> L (SW)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.028045,
+          8.683194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Culvert_2",
+        "chainage": "Km 5+453",
+        "code": "BC_2x3x3",
+        "E_25000": 380458.768,
+        "N_25000": 445423.062,
+        "top_Z": 115.657,
+        "inv_hi_Z": 113.075,
+        "inv_lo_Z": 113.02,
+        "surveyed_flow": "R (NE) -> L (SW)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.035082,
+          8.697011
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Culvert_3",
+        "chainage": "Km 10+158",
+        "code": "BC_2x3x3",
+        "E_25000": 378493.841,
+        "N_25000": 449637.251,
+        "top_Z": 108.494,
+        "inv_hi_Z": 105.309,
+        "inv_lo_Z": 105.183,
+        "surveyed_flow": "L (SW) -> R (NE)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.052843,
+          8.735163
+        ]
+      }
+    }
+  ]
+}

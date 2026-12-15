@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wulensi–Dakpam Road (80 km/h Trunk) — GHA Civil 3D Design Roadmap</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #dbe2ec;
+    --navy: #1b365d;
+    --navy-soft: #e8eef7;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --crit: #b91c1c;
+    --crit-bg: #fee2e2;
+    --shadow: 0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.04);
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233b;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #253452;
+      --navy: #3b82f6;
+      --navy-soft: #172554;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --ok: #4ade80;
+      --ok-bg: #052e16;
+      --warn: #fbbf24;
+      --warn-bg: #451a03;
+      --crit: #f87171;
+      --crit-bg: #450a0a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.5; font-size: 14px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 20px 60px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #162c4d 0%, #1f4478 100%);
+    color: #fff; border-radius: 14px; padding: 20px 24px;
+    box-shadow: 0 6px 20px rgba(22,44,77,.2);
+    margin-bottom: 16px;
+  }
+  .hdr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .hdr-badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; background: rgba(255,255,255,.15); padding: 3px 9px;
+    border-radius: 999px; margin-bottom: 6px;
+  }
+  header h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.85); }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px; margin-top: 16px;
+  }
+  .kpi {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 8px; padding: 9px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: rgba(255,255,255,.78); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .k-val { font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* Progress Banner */
+  .progress-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .prog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .prog-bar-outer { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .prog-bar-inner { height: 100%; background: linear-gradient(90deg, #16a34a, #2563eb); width: 0%; transition: width .3s ease; }
+  .phase-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 6px; margin-top: 12px;
+  }
+  .pill {
+    border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px;
+    background: var(--surface-2); font-size: 11.5px; cursor: pointer;
+    transition: all .15s; text-align: left;
+  }
+  .pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .pill.done { background: var(--ok-bg); border-color: var(--ok); }
+  .pill.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+  .pill .p-num { font-weight: 700; display: flex; justify-content: space-between; }
+  .pill .p-name { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    border-bottom: 2px solid var(--border); margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 10px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 6px 6px 0 0;
+  }
+  .tab-btn:hover { color: var(--ink); background: var(--surface); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .phase-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding: 13px 18px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border); cursor: pointer; user-select: none;
+  }
+  .phase-hdr h2 { margin: 0; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+  .phase-body { padding: 14px 18px 16px; }
+  .phase-body.collapsed { display: none; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .tag-done { background: var(--ok-bg); color: var(--ok); }
+  .tag-now { background: var(--accent-soft); color: var(--accent); }
+  .tag-next { background: var(--warn-bg); color: var(--warn); }
+  .tag-crit { background: var(--crit-bg); color: var(--crit); }
+
+  /* Checklist items */
+  .step-list { list-style: none; margin: 0; padding: 0; }
+  .step-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 8px 6px; border-bottom: 1px dashed var(--border);
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-item input[type="checkbox"] {
+    margin-top: 3px; width: 16px; height: 16px; accent-color: #16a34a; cursor: pointer; flex-shrink: 0;
+  }
+  .step-item.checked .step-txt { color: var(--muted); text-decoration: line-through; }
+  .step-title { font-weight: 600; }
+  .step-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  code {
+    font-family: Consolas, "Cascadia Code", monospace; font-size: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 13px;
+  }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+  .callout.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+  .callout.crit { border-left-color: var(--crit); background: var(--crit-bg); }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--navy-soft); color: var(--ink); font-weight: 700; white-space: nowrap; }
+  tr:nth-child(even) td { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-family: Consolas, monospace; }
+
+  /* Two-col & SVG */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+  .calc-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .calc-field input, .calc-field select {
+    width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--ink); font-size: 13.5px;
+  }
+  .calc-out {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .calc-box {
+    background: var(--navy-soft); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+  }
+  .calc-box .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .calc-box .val { font-size: 20px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .svg-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .pad { padding: 16px 18px; }
+  h3 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hdr-top">
+      <div>
+        <div class="hdr-badge">Ghana Highway Authority (GHA) &middot; GRDG 2023 Compliant</div>
+        <h1>Wulensi–Dakpam Road — Full Corridor Civil 3D Roadmap</h1>
+        <p>Design Class <strong>C1</strong> Rural Trunk (80 km/h) &amp; <strong>C2</strong> Built-Up Villages (50 km/h) &middot; Lot 1 (0+000–6+018) &amp; Lot 2 (6+018–11+779 + R29 Dakpam Junction)</p>
+      </div>
+      <div style="text-align:right;font-size:12px;opacity:.9">
+        <div><strong>Active File:</strong> drawings/WULENSI-DAKPAM.dwg</div>
+        <div><strong>CRS:</strong> Leigon / Ghana Metre Grid (EPSG:25000)</div>
+        <div><strong>Standard:</strong> Ghana Road Design Guide (2023)</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="k-lbl">Corridor Length</div><div class="k-val">11.78 km (+108 m R29)</div></div>
+      <div class="kpi"><div class="k-lbl">Locked Rural Formation</div><div class="k-val">7.30 m + 2&times;1.50 m = 10.30 m</div></div>
+      <div class="kpi"><div class="k-lbl">P&amp;P Sheet Scale</div><div class="k-val">1:1000 H / 1:100 V (~24 A1)</div></div>
+      <div class="kpi"><div class="k-lbl">Station / XS Interval</div><div class="k-val">25 m (GRDG App. E)</div></div>
+      <div class="kpi"><div class="k-lbl">Drainage IDF Station</div><div class="k-val">Bimbila (App. C, p. C-24)</div></div>
+      <div class="kpi"><div class="k-lbl">Fixed Culvert Controls</div><div class="k-val">3 Major Box Culverts</div></div>
+    </div>
+  </header>
+
+  <!-- Live Interactive Progress -->
+  <div class="progress-card">
+    <div class="prog-head">
+      <div>
+        <strong style="font-size:14.5px">Overall Project Progress:</strong>
+        <span id="progText" style="font-weight:700;color:var(--accent);margin-left:6px">0 / 0 steps (0%)</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="expandAll(true)">Expand All</button>
+        <button class="btn" onclick="expandAll(false)">Collapse Done</button>
+        <button class="btn" onclick="resetProgress()">Reset to Phase 3 Start</button>
+      </div>
+    </div>
+    <div class="prog-bar-outer"><div id="progBar" class="prog-bar-inner"></div></div>
+    <div id="phaseStrip" class="phase-strip"></div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="roadmap">1. Full Roadmap (Phases 0–7)</button>
+    <button class="tab-btn" data-tab="assemblies">2. Assemblies &amp; Corridor (Phase 4)</button>
+    <button class="tab-btn" data-tab="drainage">3. Drainage &amp; Bimbila IDF (Phase 3B)</button>
+    <button class="tab-btn" data-tab="criteria">4. GRDG 2023 Criteria &amp; Zoning</button>
+    <button class="tab-btn" data-tab="sheets">5. GHA Sheets &amp; QA Check (Phases 6–7)</button>
+  </nav>
+
+  <!-- TAB 1: FULL ROADMAP -->
+  <section id="tab-roadmap" class="tab-panel active">
+    <div class="callout ok">
+      <strong>Exact Order After Profiles:</strong> Finish <strong>Phase 3</strong> (<code>WD_MAIN_FG</code> + <code>DAKPAM_CROSS_FG</code>) &rarr; run <strong>Phase 3B</strong> (Drainage Sizing: ditches, U-drains, HY-8 check on Culverts 1–3) &rarr; build <strong>Phase 4</strong> (Assemblies &amp; Corridor using those sized drains!) &rarr; <strong>Phase 5</strong> (25 m Sample Lines, Cross-Sections &amp; Cut/Fill) &rarr; <strong>Phase 6</strong> (1:1000 Sheet Set) &rarr; <strong>Phase 7</strong> (Senior Engineer QA Pack).
+      <br><em>Tip: You can also start building trial Assemblies right after Phase 3 using standard drain dimensions (0.6&times;0.6 m U-drain / 0.5 m bottom rural ditch) and tweak them in 10 seconds once Phase 3B confirms exact hydraulic sizes!</em>
+    </div>
+    <div id="phasesContainer"></div>
+  </section>
+
+  <!-- TAB 2: ASSEMBLIES & CORRIDOR -->
+  <section id="tab-assemblies" class="tab-panel">
+    <div class="card pad">
+      <h3>Exact Assemblies Needed for Wulensi–Dakpam (Phase 4)</h3>
+      <p style="margin-top:0;color:var(--muted)">You need <strong>4 clean Civil 3D Assemblies</strong> in <code>WULENSI-DAKPAM.dwg</code> so your Corridor switches seamlessly between open 80 km/h rural savanna, built-up 50 km/h villages, high-fill culvert approaches, and the Dakpam R29 tie-in.</p>
+
+      <div class="grid-2" style="margin-bottom:14px">
+        <!-- SVG 1: Rural 80 km/h -->
+        <div class="svg-box">
+          <strong style="display:block;margin-bottom:6px">Assembly 1: <code>WD_RURAL_80</code> (80 km/h Trunk — Class C1)</strong>
+          <svg viewBox="0 0 560 155" width="100%" height="150" style="display:block">
+            <!-- Ground dashed -->
+            <line x1="15" y1="115" x2="545" y2="115" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+            <text x="20" y="132" font-size="10" fill="#64748b">EG Surface</text>
+            <!-- Left Daylight & Ditch -->
+            <polyline points="28,115 62,115 80,126 100,126 126,80" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+            <!-- Left Shoulder 1.5m (-4%) -->
+            <line x1="126" y1="80" x2="178" y2="73" stroke="#0891b2" stroke-width="4"/>
+            <!-- Left Lane 3.65m (-2.5%) -->
+            <line x1="178" y1="73" x2="280" y2="63" stroke="#1e293b" stroke-width="5"/>
+            <!-- Right Lane 3.65m (-2.5%) -->
+            <line x1="280" y1="63" x2="382" y2="73" stroke="#1e293b" stroke-width="5"/>
+            <!-- Right Shoulder 1.5m (-4%) -->
+            <line x1="382" y1="73" x2="434" y2="80" stroke="#0891b2" stroke-width="4"/>
+            <!-- Right Daylight Fill 1:4 -->
+            <polyline points="434,80 486,115 530,115" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+            <!-- CL Marker -->
+            <line x1="280" y1="22" x2="280" y2="100" stroke="#dc2626" stroke-dasharray="8,3,2,3" stroke-width="1.5"/>
+            <text x="280" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">CL (FG)</text>
+            <!-- Dimensions -->
+            <text x="229" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3.65 m (-2.5%)</text>
+            <text x="331" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3.65 m (-2.5%)</text>
+            <text x="150" y="65" text-anchor="middle" font-size="9.5" fill="#0891b2">1.50 m (-4%)</text>
+            <text x="410" y="65" text-anchor="middle" font-size="9.5" fill="#0891b2">1.50 m (-4%)</text>
+            <text x="86" y="144" text-anchor="middle" font-size="9.5" fill="#0284c7">Cut: Ditch + 1:3/1:2</text>
+            <text x="480" y="100" text-anchor="middle" font-size="9.5" fill="#16a34a">Fill: 1:4 / 1:2</text>
+            <!-- Total formation bracket -->
+            <line x1="126" y1="100" x2="434" y2="100" stroke="#475569" stroke-width="1"/>
+            <text x="280" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">10.30 m Formation (5.15 m half-width)</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Town 50 km/h -->
+        <div class="svg-box">
+          <strong style="display:block;margin-bottom:6px">Assembly 2: <code>WD_TOWN_50_UDRAIN</code> (Built-Up Villages)</strong>
+          <svg viewBox="0 0 560 155" width="100%" height="150" style="display:block">
+            <line x1="20" y1="115" x2="540" y2="115" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+            <!-- Left Walkway + Kerb + U-Drain -->
+            <polyline points="82,70 135,72 135,105 162,105 162,72 178,74" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Lanes 3.65m each -->
+            <line x1="178" y1="74" x2="280" y2="64" stroke="#1e293b" stroke-width="5"/>
+            <line x1="280" y1="64" x2="382" y2="74" stroke="#1e293b" stroke-width="5"/>
+            <!-- Right Kerb + U-Drain + Walkway -->
+            <polyline points="382,74 398,72 398,105 425,105 425,72 478,70" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Short daylight ties -->
+            <line x1="82" y1="70" x2="55" y2="115" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="478" y1="70" x2="505" y2="115" stroke="#64748b" stroke-width="1.5"/>
+            <!-- CL -->
+            <line x1="280" y1="22" x2="280" y2="100" stroke="#dc2626" stroke-dasharray="8,3,2,3" stroke-width="1.5"/>
+            <text x="280" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">CL (FG)</text>
+            <text x="229" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3.65 m (-2.5%)</text>
+            <text x="331" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">3.65 m (-2.5%)</text>
+            <text x="148" y="122" text-anchor="middle" font-size="9.5" fill="#2563eb">Lined U-Drain</text>
+            <text x="412" y="122" text-anchor="middle" font-size="9.5" fill="#2563eb">Lined U-Drain</text>
+            <text x="108" y="62" text-anchor="middle" font-size="9.5" fill="#475569">1.5 m Walk</text>
+            <text x="452" y="62" text-anchor="middle" font-size="9.5" fill="#475569">1.5 m Walk</text>
+            <text x="280" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Compact footprint protects 38 buildings at Km 4+080–4+618</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Assembly Name</th>
+              <th>Civil 3D Subassemblies (Tool Palette — Metric)</th>
+              <th>Key Property Settings (GRDG 2023)</th>
+              <th>Corridor Region Stations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>WD_RURAL_80</code></td>
+              <td>
+                1. <code>LaneSuperelevationAOR</code> (L &amp; R)<br>
+                2. <code>ShoulderExtendAll</code> (L &amp; R)<br>
+                3. <code>DaylightBench</code> or <code>DaylightMultiIntercept</code> / <code>DaylightStandard</code> (with Ditch)
+              </td>
+              <td>
+                Lane: Width <code>3.65 m</code>, Slope <code>-2.5%</code>, <strong>Use Superelevation = Left/Right Lane Outside</strong>; Pavement layers (confirm w/ geotech, e.g. 50 AC + 150 Base + 200 Subbase).<br>
+                Shoulder: Width <code>1.50 m</code>, Slope <code>-4.0%</code>, <strong>Use Superelevation = Outside Shoulder Slope</strong>.<br>
+                Daylight (<code>Table 6.9</code>): Cut <code>1:3</code> (0–1m) / <code>1:2</code> (1–3m) / <code>1:1.5</code> (&gt;3m); Fill <code>1:4</code> (0–1m) / <code>1:2</code> (1–3m). Trapezoidal ditch (0.5 m bottom, 0.5 m deep — update after Phase 3B).
+              </td>
+              <td>
+                <code>0+300 – 4+050</code><br>
+                <code>4+650 – 10+050</code><br>
+                <code>10+260 – 11+750</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>WD_TOWN_50_UDRAIN</code></td>
+              <td>
+                1. <code>LaneSuperelevationAOR</code> (L &amp; R)<br>
+                2. <code>UrbanCurbGutterGeneral</code> (or Kerb)<br>
+                3. <code>Channel</code> / <code>TrenchPipe1</code> / Custom <code>LinkWidthAndSlope</code> U-Drain (0.6&times;0.6 m, update per Phase 3B)<br>
+                4. <code>UrbanSidewalk</code> (1.50 m, 2.0%) + <code>DaylightMaxWidth</code>
+              </td>
+              <td>
+                Lane: <code>3.65 m</code>, <code>-2.5%</code>, Use Superelevation = On.<br>
+                Compact lined U-drain removes wide rural ditch so total half-width stays ~<code>5.5–6.2 m</code>.<br>
+                Use <code>DaylightMaxWidth</code> where houses are tight (e.g. <code>PID 11063</code> @ 4.06 m L at Km 4+324).
+              </td>
+              <td>
+                <code>0+000 – 0+300</code> (Wulensi)<br>
+                <code>4+050 – 4+650</code> (Mid Village)<br>
+                *(Optional: <code>5+870 – 6+050</code>)*
+              </td>
+            </tr>
+            <tr>
+              <td><code>WD_CULV3_HIGHFILL</code></td>
+              <td>
+                Same as <code>WD_RURAL_80</code> + <code>0.60 m</code> fill widening (`Table 7.9` for 3–6 m fill) + Guardrail marker + <code>1:2</code> / <code>1:1.5</code> riprap-protected fill slope
+              </td>
+              <td>
+                GRDG <code>Table 6.9</code> &amp; <code>Table 7.9</code>: Any fill &gt; <code>3.0 m</code> requires <strong>Guardrail</strong> (or NJ barrier) + <code>+0.60 m</code> widening each side + riprap slope protection near Culvert 3 valley.
+              </td>
+              <td>
+                <code>10+050 – 10+260</code> (Culvert 3 approaches — adjust to exact fill &gt; 2.5 m limits)
+              </td>
+            </tr>
+            <tr>
+              <td><code>WD_DAKPAM_R29</code></td>
+              <td><code>LaneSuperelevationAOR</code> (<code>3.65 m</code>, <code>-2.5%</code>, Superelevation = None) + <code>UrbanCurbGutterGeneral</code> / tie-in to existing <code>DRN</code> drains</td>
+              <td>Used on <code>DAKPAM_CROSS_CL</code> and inside Civil 3D’s <strong>Intersection Wizard</strong> to build clean curb returns at Dakpam R29 T-Junction.</td>
+              <td><code>DAKPAM_CROSS_CL</code> (`0+000–0+108`)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn" style="margin-top:12px">
+        <strong>Corridor Build Rules (Don’t Forget These 3 Settings!):</strong>
+        1. Set Corridor <strong>Frequency</strong> to <code>25 m</code> along tangents, <code>10 m</code> along curves, and <code>Yes</code> at all Alignment/Profile geometry &amp; Superelevation critical points.<br>
+        2. Set <strong>Target Surface = <code>EG</code></strong> on every Region (otherwise daylight subassemblies won’t draw!).<br>
+        3. Create TWO Corridor Surfaces: <strong><code>WD_CORR_TOP</code></strong> (Links: <code>Top</code>, Add as Breaklines, Boundary: <code>Corridor extents as outer boundary</code>) and <strong><code>WD_CORR_DATUM</code></strong> (Links: <code>Datum</code>, Overhang Correction: <code>Bottom Links</code>, Boundary: <code>Corridor extents as outer boundary</code>) — you need <code>DATUM</code> for Cut/Fill volumes!
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DRAINAGE & BIMBILA IDF -->
+  <section id="tab-drainage" class="tab-panel">
+    <div class="grid-2">
+      <div class="card pad">
+        <h3>Official Bimbila IDF Rainfall Table (GRDG 2023 App. C, p. C-24)</h3>
+        <p style="margin-top:0;font-size:12.5px;color:var(--muted)">
+          <strong>Station:</strong> Bimbila (<code>8°51'10.12"N, 0°03'38.39"E</code>, ~18 km N of Dakpam)<br>
+          <strong>Formula:</strong> <code>I(Tc, Tr) = I(0.4, Tr) / (Tc + 0.6)^0.96</code> &nbsp;<em>(Tc in hours, I in mm/hr)</em>
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Duration (hr)</th><th class="num">5 yr</th><th class="num">10 yr*</th><th class="num">25 yr*</th><th class="num">50 yr*</th><th class="num">100 yr</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.2 (12 min)</td><td class="num">112.83</td><td class="num"><strong>131.83</strong></td><td class="num"><strong>156.40</strong></td><td class="num"><strong>174.28</strong></td><td class="num">191.04</td></tr>
+              <tr><td>0.4 (24 min)</td><td class="num">91.08</td><td class="num"><strong>106.41</strong></td><td class="num"><strong>126.25</strong></td><td class="num"><strong>140.67</strong></td><td class="num">154.20</td></tr>
+              <tr><td>0.7 (42 min)</td><td class="num">70.80</td><td class="num">82.71</td><td class="num">98.14</td><td class="num">109.35</td><td class="num">119.87</td></tr>
+              <tr><td>1.0 (60 min)</td><td class="num">58.00</td><td class="num">67.77</td><td class="num">80.40</td><td class="num">89.59</td><td class="num">98.20</td></tr>
+              <tr><td>2.0</td><td class="num">36.39</td><td class="num">42.52</td><td class="num">50.45</td><td class="num">56.21</td><td class="num">61.62</td></tr>
+              <tr><td>3.0</td><td class="num">26.63</td><td class="num">31.11</td><td class="num">36.91</td><td class="num">41.13</td><td class="num">45.09</td></tr>
+              <tr><td>6.0</td><td class="num">14.88</td><td class="num">17.39</td><td class="num">20.63</td><td class="num">22.99</td><td class="num">25.20</td></tr>
+              <tr><td>12.0</td><td class="num">8.00</td><td class="num">9.35</td><td class="num">11.09</td><td class="num">12.36</td><td class="num">13.54</td></tr>
+              <tr><td>24.0</td><td class="num">4.21</td><td class="num">4.92</td><td class="num">5.83</td><td class="num">6.50</td><td class="num">7.13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:0">*GRDG <code>Table 13.2</code> (Class C1/C2): <strong>10-yr design / 25-yr check</strong> for ditches, gutters &amp; U-drains; <strong>25-yr design / 50-yr check</strong> for minor &amp; major culverts (Span &le; 6 m).</p>
+      </div>
+
+      <div class="card pad">
+        <h3>Live Bimbila Rational Method Calculator (<code>Q = C&middot;I&middot;A / 360</code>)</h3>
+        <p style="margin-top:0;font-size:12.5px;color:var(--muted)">Instant check for side ditches, U-drains, and small catchments (&lt; 80 ha / 0.8 km&sup2;). For larger culvert catchments, delineate in QGIS/ArcGIS and verify with SCS-CN (<code>Ch. 13</code>) + <strong>HY-8</strong>.</p>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcTr">Return Period (Tr)</label>
+            <select id="calcTr" onchange="runCalc()">
+              <option value="5">5 yr (I0.4 = 91.08)</option>
+              <option value="10" selected>10 yr — Side Ditch/U-Drain Design (106.41)</option>
+              <option value="25">25 yr — Culvert Design / Ditch Check (126.25)</option>
+              <option value="50">50 yr — Culvert Check Storm (140.67)</option>
+              <option value="100">100 yr — Extreme Check (154.20)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcTc">Time of Conc. Tc (minutes)</label>
+            <input id="calcTc" type="number" value="15" min="5" max="1440" step="1" oninput="runCalc()" />
+          </div>
+          <div class="calc-field">
+            <label for="calcC">Runoff Coefficient C (0.2–0.95)</label>
+            <input id="calcC" type="number" value="0.55" min="0.1" max="0.98" step="0.05" oninput="runCalc()" />
+          </div>
+          <div class="calc-field">
+            <label for="calcA">Catchment Area A (hectares)</label>
+            <input id="calcA" type="number" value="2.5" min="0.05" max="500" step="0.1" oninput="runCalc()" />
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-box"><div class="lbl">Bimbila Intensity I</div><div class="val" id="outI">—</div></div>
+          <div class="calc-box"><div class="lbl">Peak Discharge Q</div><div class="val" id="outQ">—</div></div>
+          <div class="calc-box"><div class="lbl">Q (Litres / sec)</div><div class="val" id="outLps">—</div></div>
+        </div>
+        <div class="callout" style="margin-top:12px">
+          <strong>3 Existing Box Culverts to Verify in HY-8 (25-yr Design / 50-yr Check):</strong><br>
+          &bull; <strong>Culvert 1 (Km 3+651):</strong> Top <code>113.11 m</code>, Inv <code>109.63 m</code> — <em>Field-verify 2/2&times;2 vs 2/3&times;3 cell discrepancy!</em><br>
+          &bull; <strong>Culvert 2 (Km 5+453):</strong> Top <code>115.66 m</code>, Inv <code>113.02 m</code> — <code>2/3&times;3</code> (check silting / clear height).<br>
+          &bull; <strong>Culvert 3 (Km 10+158):</strong> Top <code>108.49 m</code>, Inv <code>105.18 m</code> — <code>2/3&times;3</code> lowest valley; check outlet velocity &amp; riprap (`Table 13.51`).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GRDG 2023 CRITERIA & ZONING -->
+  <section id="tab-criteria" class="tab-panel">
+    <div class="card pad">
+      <h3>Official GRDG (2023) Geometric Standards — Design Class C1 (80 km/h) / C2 (50 km/h)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Design Element</th><th>GRDG 2023 Ref</th><th>80 km/h Rural Trunk (C1)</th><th>50 km/h Built-Up / Village (C2)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Right-of-Way (ROW)</strong></td><td>Table 2.2 / 6.20</td><td><code>60 m</code> (30 m each side)</td><td><code>60 m</code> (constrained to pinch limits)</td></tr>
+            <tr><td><strong>Lane &amp; Shoulder Width</strong></td><td>Table 6.3 / 6.7</td><td><code>3.65 m</code> lanes (<code>7.30 m</code>) + <code>1.50 m</code> shoulders (Class C abs min; locked)</td><td><code>3.65 m</code> lanes + kerb + lined U-drain + <code>1.50 m</code> walkway</td></tr>
+            <tr><td><strong>Normal Crossfall</strong></td><td>Table 6.4 / 6.5</td><td><code>2.5%</code> AC (<code>3.0%</code> SD) / <code>4.0%</code> hard shoulder</td><td><code>2.5%</code> toward kerb / <code>1.5–2.5%</code> walkway</td></tr>
+            <tr><td><strong>Max Superelevation (e<sub>max</sub>)</strong></td><td>Table 7.4</td><td><code>9.0%</code> rural max (<code>eMax 6%</code> adopted in Civil 3D &mdash; all curves 3.4–6.0%)</td><td><code>5.0%</code> urban max (all village curves 2.5–4.2% &check;)</td></tr>
+            <tr><td><strong>Min Horizontal Radius</strong></td><td>Table 7.1</td><td><code>420 m</code> Desirable / <code>230 m</code> Absolute</td><td><code>150 m</code> Desirable / <code>85 m</code> Absolute</td></tr>
+            <tr><td><strong>Min Curve Length (&Delta; &gt; 7&deg;)</strong></td><td>Table 7.3</td><td><code>140 m</code> (6 s steering rule)</td><td><code>90 m</code></td></tr>
+            <tr><td><strong>Spiral / Transition Threshold</strong></td><td>Table 7.6 / 7.7</td><td>Required if <code>R &lt; 580 m</code> (<code>L<sub>s</sub> &ge; 44 m</code>); None if <code>R &ge; 580 m</code></td><td>Required if <code>R &lt; 230 m</code> (<code>L<sub>s</sub> &ge; 28 m</code>)</td></tr>
+            <tr><td><strong>Superelevation Runoff (q)</strong></td><td>Table 7.14</td><td><code>1/200</code> (0.50%)</td><td><code>1/150</code> (0.67%)</td></tr>
+            <tr><td><strong>Stopping / Passing Sight Dist.</strong></td><td>Table 7.10 / 7.12</td><td><code>110 m</code> SSD (<code>120 m</code> on -6%) / <code>500 m</code> PSD</td><td><code>55 m</code> SSD / <code>280 m</code> PSD</td></tr>
+            <tr><td><strong>Longitudinal Grades</strong></td><td>Table 7.17 / 7.3.3</td><td>Max <code>4%</code> Des / <code>7%</code> Abs &middot; Min <code>0.4%</code> (cuts/transitions)</td><td>Max <code>6%</code> Des / <code>8%</code> Urban Abs &middot; Min <code>0.4%</code> kerbed</td></tr>
+            <tr><td><strong>Critical Grade Lengths</strong></td><td>Table 7.18</td><td><code>5% &rarr; 600 m</code> | <code>6% &rarr; 500 m</code> | <code>7% &rarr; 400 m</code></td><td><code>7% &rarr; 500 m</code> | <code>8% &rarr; 400 m</code> | <code>9% &rarr; 300 m</code></td></tr>
+            <tr><td><strong>Vertical Curves (K &amp; L<sub>min</sub>)</strong></td><td>Table 7.21–7.23</td><td><code>K<sub>crest</sub> &ge; 30</code> | <code>K<sub>sag</sub> &ge; 24</code> (unlit) | <code>L<sub>min</sub> &ge; 70 m</code></td><td><code>K<sub>crest</sub> &ge; 8</code> | <code>K<sub>sag</sub> &ge; 10</code> (unlit) | <code>L<sub>min</sub> &ge; 40 m</code> | <code>K &le; 75</code> kerbed</td></tr>
+            <tr><td><strong>Earth Batter Slopes (V:H)</strong></td><td>Table 6.9</td><td>Cut: <code>1:3</code> (0–1m), <code>1:2</code> (1–3m), <code>1:1.5</code> (&gt;3m) | Fill: <code>1:4</code> (0–1m), <code>1:4–1:2</code> (1–3m), <code>1:2</code> (&gt;3m + Guardrail)</td><td>Retained by lined U-drain / retaining wall</td></tr>
+            <tr><td><strong>High-Fill Widening</strong></td><td>Table 7.9</td><td><code>0–3 m</code>: +0.3 m/side | <code>3–6 m</code>: +0.6 m/side | <code>&gt;6 m</code>: +0.9 m/side</td><td>N/A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card pad">
+      <h3>Locked Speed &amp; Cross-Section Zoning (200–300 m Village Gateways)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Chainage Zone</th><th>Context / Pinch Constraints</th><th>Speed</th><th>Assembly / Treatment</th></tr></thead>
+          <tbody>
+            <tr><td><code>Km 0+000 – 0+300</code></td><td>Wulensi start (10 buildings/walls to 0+200, hydrants, HT poles)</td><td><strong>50 km/h</strong></td><td><code>WD_TOWN_50_UDRAIN</code></td></tr>
+            <tr><td><code>Km 0+300 – 3+900</code></td><td>Open rural (<strong>Box Culvert 1</strong> at 3+651)</td><td><strong>80 km/h</strong></td><td><code>WD_RURAL_80</code></td></tr>
+            <tr><td><code>Km 3+900 – 4+750</code></td><td>Major village (38 buildings 4+080–4+618; <code>PID 11063</code> @ 4.06 m L)</td><td><strong>50 km/h</strong></td><td>Gateways ~3+850 &amp; 4+800; <code>WD_TOWN_50_UDRAIN</code> (4+050–4+650)</td></tr>
+            <tr><td><code>Km 4+750 – 5+750</code></td><td>Open rural (<strong>Box Culvert 2</strong> at 5+453)</td><td><strong>80 km/h</strong></td><td><code>WD_RURAL_80</code></td></tr>
+            <tr><td><code>Km 5+750 – 6+150</code></td><td>Lot 1/2 seam cluster (9 buildings &ge; 6.3 m; <code>HT_STAY</code> 5.77 m R)</td><td><strong>80 geom / 50 posted</strong></td><td><code>WD_RURAL_80</code> (or U-drain) + NEDCo stay relocation</td></tr>
+            <tr><td><code>Km 6+150 – 11+550</code></td><td>Open Lot 2 (0 buildings; <strong>Culvert 3</strong> @ 10+158; <code>13.3 m L</code> swath 11+000–11+500)</td><td><strong>80 km/h</strong></td><td><code>WD_RURAL_80</code> + <code>WD_CULV3_HIGHFILL</code> (10+050–10+260)</td></tr>
+            <tr><td><code>Km 11+550 – 11+779</code></td><td><strong>Dakpam R29 T-Junction</strong> approach (~200 m deceleration)</td><td><strong>50 km/h</strong></td><td><code>WD_RURAL_80</code> &rarr; flared T-junction + rumble strips</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: GHA SHEETS & QA CHECK -->
+  <section id="tab-sheets" class="tab-panel">
+    <div class="card pad">
+      <h3>Official GHA Drawing Set Structure (GRDG 2023 Appendix E — A1 Native / A3 Copy)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Sheet(s)</th><th>Drawing Title</th><th>Scale (App. E)</th><th>Mandatory GHA Content</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01</strong></td><td>Cover Sheet, Location Map &amp; Drawing Index</td><td>NTS / 1:50,000</td><td>Republic of Ghana, MRH, GHA, Project Title, Ghana Index Map + Northern Region/Nanumba South + Lot 1/2 split</td></tr>
+            <tr><td><strong>02</strong></td><td>General Notes, Legend, Key Plan &amp; Control Pillar Schedule</td><td>NTS</td><td>Design Basis (`C1/C2`), Legend, <strong>Data-Linked <code>Control_Pillar_Schedule</code> (26 pillars)</strong>, Horizontal Curve Setting-Out Table</td></tr>
+            <tr><td><strong>03</strong></td><td>Typical Cross-Sections</td><td>1:50 (or NTS)</td><td><code>WD_RURAL_80</code>, <code>WD_TOWN_50_UDRAIN</code>, <code>WD_CULV3_HIGHFILL</code> (guardrail + widening), pavement layers &amp; crossfalls</td></tr>
+            <tr><td><strong>04–27</strong></td><td>Plan &amp; Profile Sheets (Lot 1: PP-01–12, Lot 2: PP-13–24)</td><td>Plan <strong>1:1000</strong><br>Profile <strong>1:1000 H / 1:100 V</strong></td><td>~500 m/sheet, <strong>25 m</strong> chainages running <strong>Left &rarr; Right</strong>, <strong>100 m E/N grid</strong>, North arrow, matchlines, contours, buildings/utilities/pillars, projected culverts, all <strong>7 Profile Bands</strong></td></tr>
+            <tr><td><strong>28</strong></td><td>Dakpam R29 T-Junction Layout &amp; Cross-Road Profile</td><td>1:500 Plan<br>1:500 H / 1:50 V</td><td><code>DAKPAM_CROSS_CL</code> separate Plan &amp; Profile, curb returns, turn paths (design vehicle), existing <code>DRN</code> tie-in</td></tr>
+            <tr><td><strong>29–30</strong></td><td>Drainage Layout, Longitudinal Profile &amp; Schedules</td><td>1:1000 H / 1:200 V</td><td>Catchment flow arrows, Culverts 1–3 details, <strong>Drainage Schedule</strong> + <strong>Data-Linked <code>Pinch_Point_Schedule</code> (58 items)</strong></td></tr>
+            <tr><td><strong>31+</strong></td><td>Cross-Section Sheets &amp; Mass Haul / Earthworks</td><td>1:100 or 1:200 (1:1 H:V)</td><td>Every <strong>25 m</strong> + exact stations at Culverts 1–3 &amp; Km 11+375; EG, FG, offsets/levels, Cut/Fill areas &amp; cumulative volumes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:12px">
+        <strong>Appendix E Title Block Mandatory Fields (p. E-3):</strong> Consistent horizontal <em>or</em> vertical style across the entire set; Project Title, Drawing Description, Scale (H &amp; V) + Graphic Scale Bar, Drawing No., Sheet No., Date, Status Stamp (<code>PRELIMINARY — FOR REVIEW, REV P01</code>), Coordinate System (<code>Ghana Metre Grid — EPSG:25000</code>), and sign-off lines for: <strong>Designed by, Drawn by, Drainage by, Checked by, Approved by</strong>.
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PHASES = [
+  {
+    id: "p0", code: "Phase 0", name: "Setup & Standards", defaultDone: true,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p0_1", t: "Lock GRDG (2023) Class C1/C2 Design Basis", d: "80 km/h rural (7.30 m + 2×1.50 m shoulders = 10.30 m formation), 50 km/h village U-drain zones, 1:1000 scale, 25 m stationing." },
+      { id: "p0_2", t: "Configure Drawing Settings & EPSG:25000", d: "Metric NCS template, Meters (INSUNITS=6), MSLTSCALE=1, Leigon / Ghana Metre Grid (Leigon_1.GhanaMetreGrid) verified on live GEOMAP." },
+      { id: "p0_3", t: "Load 21 GHA Layers & 16-Code Description Key Set", d: "Ran drawings/load_gha_layers.scr (GHA-EX-* / GHA-PR-*) and mapped all 16 codes (Styles, Layers, Scale Parameter OFF)." },
+      { id: "p0_4", t: "Generate Control Pillar & Pinch-Point Schedules", d: "Created fixed/schedules/WULENSI_DAKPAM_SCHEDULES.xlsx (26 pillars + 58 pinch points cross-referenced to PP-01–PP-24)." }
+    ]
+  },
+  {
+    id: "p1", code: "Phase 1", name: "Survey & EG Surface", defaultDone: true,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p1_1", t: "Audit & Clean Raw Survey CSVs + Breaklines", d: "Resolved 1,316 PID collisions, 10 miscoded points, 4 DXF breakline crossings, excluded RR_THICK sliver (PID 21348), removed 18 ._ files." },
+      { id: "p1_2", t: "Import 5,541 PENZD COGO Points into 5 Point Groups", d: "EG_SURFACE (5,350), CONTROL_PILLARS (26), CULVERTS (20), UTILITIES (80), ENCUMBRANCES (65)." },
+      { id: "p1_3", t: "Insert 6 Clean Breaklines & Build EG TIN Surface", d: "Inserted EXISTING_ROAD_BREAKLINES.dxf at 1:1, froze 4 DXF marker layers, added 6/6 Standard Breaklines + 45 m max triangle length." }
+    ]
+  },
+  {
+    id: "p2", code: "Phase 2", name: "Horizontal Alignment", defaultDone: true,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p2_1", t: "Design WD_MAIN_CL (24 Curves, 100% inside EG)", d: "20/24 mainline curves meet GRDG 2023 Desirable (R ≥ 580 m, zero spirals); max offset 16.5 m from EX_ROAD_CL; saved village buildings." },
+      { id: "p2_2", t: "Apply Locked Speed Zones & Lay Out DAKPAM_CROSS_CL", d: "80 km/h rural & 50 km/h built-up transitions applied; separate ~108 m alignment laid along R29 cross-road." },
+      { id: "p2_3", t: "Calculate & Audit Superelevation (24 Regions)", d: "Undivided Crowned, Center Baseline, -2.5% lanes, -4.0% shoulders, eMax 6%, 0 overlaps, 0 urban >5% violations, q = 1/199 & 1/150." }
+    ]
+  },
+  {
+    id: "p3", code: "Phase 3", name: "Vertical Profiles", defaultDone: false, current: true,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p3_1", t: "Sample EG Profile & Create Profile View (WD_MAIN_PV)", d: "Done! 10× vertical exaggeration (1:1000 H / 1:100 V), automatic station & elevation range.", done: true },
+      { id: "p3_2", t: "Project All 20 Box Culvert Shots onto WD_MAIN_PV", d: "Done! Culvert 1 (113.1/109.6 m), Culvert 2 (115.7/113.0 m), Culvert 3 (108.5/105.2 m) projected with Use Object elevations.", done: true },
+      { id: "p3_3", t: "Draft Proposed Profile WD_MAIN_FG (Profile Creation Tools)", d: "Use Draw Tangents With Curves (Parabolic, default L=120 m). Start flush at 0+000 (Wulensi) & end flush at ~11+779 (Dakpam R29)." },
+      { id: "p3_4", t: "Tune Grades & K-Values in Profile Grid View (GRDG Tables 7.17–7.23)", d: "80 km/h: |g| ≤ 4% des (7% abs), K_crest ≥ 30, K_sag ≥ 24, L ≥ 70 m. 50 km/h villages: |g| ≥ 0.4%, K_crest ≥ 8, K_sag ≥ 10, K ≤ 75. Smooth Culvert 3 (+11.9%/-10.2%) to ≤ 4–5% with ≥ 0.5–0.8 m cover; keep cut/fill shallow at Km 11+000–11+500." },
+      { id: "p3_5", t: "Create Separate Profile View & FG for DAKPAM_CROSS_CL", d: "Sample EG on DAKPAM_CROSS_CL → place DAKPAM_CROSS_PV below WD_MAIN_PV → draft DAKPAM_CROSS_FG flush with existing R29 (~143.75 m at junction matching WD_MAIN_FG end elevation!)." },
+      { id: "p3_6", t: "Save & Audit Vertical Profiles (Ctrl+S)", d: "Verify 0 design criteria warnings, positive culvert cover on all 3 crossings, and exact R29 elevation tie-in." }
+    ]
+  },
+  {
+    id: "p3b", code: "Phase 3B", name: "Drainage & Culverts", defaultDone: false,
+    dwg: "QGIS/ArcGIS + HY-8 + Excel",
+    steps: [
+      { id: "p3b_1", t: "Delineate Upstream Catchments for Culverts 1, 2 & 3", d: "Use QGIS (GRASS r.watershed / WhiteboxTools) or ArcGIS Pro on 30 m SRTM DEM to get Area (A), longest flow path (L), slope (S), and land-cover C / SCS CN." },
+      { id: "p3b_2", t: "Compute Design Flows Using Bimbila IDF (GRDG App. C, p. C-24)", d: "10-yr design / 25-yr check for side ditches & town U-drains; 25-yr design / 50-yr check for minor pipes & Culverts 1–3 (Table 13.2)." },
+      { id: "p3b_3", t: "Run HY-8 Hydraulic Check on Box Culverts 1, 2 & 3", d: "Check headwater (HW/D ≤ 1.2–1.5), overtopping on 50-yr check storm, outlet velocity, and required riprap / energy dissipation (Table 13.51)." },
+      { id: "p3b_4", t: "Size Rural Side Ditches, Town U-Drains & Relief Pipe Culverts", d: "Size ditches/U-drains via Manning's equation (n=0.013 concrete, 0.030 earth), set turnout/mitre spacing (Table 13.34), scour checks (Table 13.45), and locate 900/1200 mm relief pipes at sag low points (Table 13.35)." },
+      { id: "p3b_5", t: "Compile GHA Drainage Schedule (Appendix E, Item 10)", d: "Chainage, existing vs. proposed size, Q25/Q50, invert levels, inlet/outlet protection — ready to Data-Link into Civil 3D." }
+    ]
+  },
+  {
+    id: "p4", code: "Phase 4", name: "Assemblies & Corridor", defaultDone: false,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p4_1", t: "Build 4 Assemblies (See Tab 2 Blueprint)", d: "WD_RURAL_80 (3.65 m + 1.50 m shoulder + ditch/daylight), WD_TOWN_50_UDRAIN (kerb + lined U-drain + 1.5 m walk), WD_CULV3_HIGHFILL (+0.6 m fill widening & guardrail), WD_DAKPAM_R29." },
+      { id: "p4_2", t: "Build Mainline Corridor (WD_CORRIDOR)", d: "Baseline: WD_MAIN_CL + WD_MAIN_FG. Split Regions by town/rural/culvert zones (Tab 2). Set Frequency: 25 m tangents / 10 m curves + geometry/superelevation critical points. Set Target Surface = EG on all regions." },
+      { id: "p4_3", t: "Generate Corridor Surfaces (WD_CORR_TOP & WD_CORR_DATUM)", d: "Add Top links (for finished contours/visual QA) and Datum links (Overhang Correction = Bottom Links, for earthworks). Add Corridor Extents as Outer Boundary on both." },
+      { id: "p4_4", t: "Model Dakpam R29 T-Junction", d: "Use Home → Intersections → Create Intersection at WD_MAIN_CL × DAKPAM_CROSS_CL (primary crown maintained on R29, 10–15 m curb return radii for trunk design vehicle)." },
+      { id: "p4_5", t: "Inspect Corridor in Drive / Section Editor & Check Swath Fit", d: "Walk through Km 4+050–4+650 (buildings), Culvert 3 (Km 10+158), and Km 11+000–11+500 (13.3 m left swath) confirming zero failed daylights." }
+    ]
+  },
+  {
+    id: "p5", code: "Phase 5", name: "Cross-Sections & Volumes", defaultDone: false,
+    dwg: "WULENSI-DAKPAM.dwg",
+    steps: [
+      { id: "p5_1", t: "Create Sample Lines Every 25 m (GRDG Appendix E)", d: "Home → Sample Lines → WD_MAIN_CL → sample EG, WD_CORRIDOR, WD_CORR_DATUM, WD_CORR_TOP. Swath: 25 m L / 25 m R. Add manual sample lines at Culverts 1–3 & Km 11+375." },
+      { id: "p5_2", t: "Compute Earthworks Materials (Cut & Fill)", d: "Analyze → Compute Materials → Compare EG vs. WD_CORR_DATUM (Average End Area). Verify sensible cut/fill balance; tweak WD_MAIN_FG slightly if excessive borrow/spoil appears." },
+      { id: "p5_3", t: "Generate Mass Haul Diagram & Volume Summary Table", d: "Analyze → Volume Report / Total Volume Table (per 1 km and Lot 1 vs. Lot 2 totals) for Appendix E Item 18." },
+      { id: "p5_4", t: "Create Cross-Section Views (1:100 or 1:200, 1:1 H:V)", d: "Show EG, FG, CL/edge/shoulder/ditch/toe offsets & elevations, and per-station Cut/Fill area table." }
+    ]
+  },
+  {
+    id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: false,
+    dwg: "Sheets DWGs + GHA .dwt/.ctb",
+    steps: [
+      { id: "p6_1", t: "Load User-Supplied GHA .dwt Title Block & .ctb Plot Style", d: "Verify A1 (594×841 mm) / A3 (297×420 mm) page setups with AutoCAD PDF (High Quality Print).pc3 and all Appendix E sign-off fields." },
+      { id: "p6_2", t: "Configure All 7 GHA Profile Bands at 25 m Spacing", d: "Chainage (25 m), EG Level, FG Level, Cut/Fill, Horizontal Geometry, Vertical Geometry, and Superelevation Diagram." },
+      { id: "p6_3", t: "Generate ~24 Plan & Profile Sheets (1:1000 H / 1:100 V)", d: "Output → Create View Frames → Create Sheets (~500 m/sheet, chainages Left→Right, 100 m E/N grid, matchlines cross-referenced)." },
+      { id: "p6_4", t: "Build Cover, Location Map, Key Plan & Typical Sections (Sheets 01–03)", d: "Include Ghana/Northern Region Location Map (QGIS), Lot 1/2 Key Plan, and 1:50 Typical Cross-Sections." },
+      { id: "p6_5", t: "Data-Link Control Pillar, Pinch-Point & Drainage Schedules", d: "Use TABLE → From a data link on fixed/schedules/WULENSI_DAKPAM_SCHEDULES.xlsx + Drainage Schedule + Horizontal Curve Setting-Out Table." },
+      { id: "p6_6", t: "Plot Dakpam R29 Junction (1:500), Drainage Profile & Cross-Section Sheets", d: "Separate P&P for DAKPAM_CROSS_CL, Drainage Longitudinal Profile (1:1000 H / 1:200 V), and all 25 m Cross-Section sheets." }
+    ]
+  },
+  {
+    id: "p7", code: "Phase 7", name: "Senior Engineer QA Pack", defaultDone: false,
+    dwg: "Final PDF Set + Review Memo",
+    steps: [
+      { id: "p7_1", t: "Run A3 Half-Size Print Readability Check", d: "Plot 2 sample P&P sheets and 1 XS sheet to A3 PDF: check zero overlapping labels, bold FG vs. screened EG, legible text ≥ 2.0 mm on A1." },
+      { id: "p7_2", t: "Complete GRDG (2023) Appendix G Design Check Sheet", d: "Tick through p. G-1 to G-5 (Basic Conditions, Geometric Design, Intersection, Earthworks, Drainage, Culvert Cover, Guardrails)." },
+      { id: "p7_3", t: "Stamp Preliminary Status & Attach 1-Page Design Review Memo", d: "Stamp 'PRELIMINARY DESIGN — FOR REVIEW (REV P01)'. Summarize Cut/Fill totals & flag key Senior decisions (Culvert 1 cell size, PID 11063 @ 4.06 m L, Pillar 8 single-obs check, NEDCo relocations)." }
+    ]
+  }
+];
+
+const STORAGE_KEY = "wd_gha_roadmap_v1";
+let state = {};
+
+function defaultState() {
+  const s = {};
+  PHASES.forEach(p => {
+    p.steps.forEach(st => {
+      s[st.id] = (st.done !== undefined) ? st.done : !!p.defaultDone;
+    });
+  });
+  return s;
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    state = Object.assign(defaultState(), saved || {});
+  } catch (e) {
+    state = defaultState();
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function render() {
+  const container = document.getElementById("phasesContainer");
+  const strip = document.getElementById("phaseStrip");
+  container.innerHTML = "";
+  strip.innerHTML = "";
+
+  let totalSteps = 0, doneSteps = 0;
+
+  PHASES.forEach(p => {
+    const pTotal = p.steps.length;
+    const pDone = p.steps.filter(st => state[st.id]).length;
+    totalSteps += pTotal;
+    doneSteps += pDone;
+
+    const isDone = (pDone === pTotal);
+    const isNow = (!isDone && (pDone > 0 || p.current));
+    const tagClass = isDone ? "tag-done" : (isNow ? "tag-now" : "tag-next");
+    const tagLabel = isDone ? "Done" : (isNow ? "In Progress" : "Upcoming");
+
+    // Strip pill
+    const pill = document.createElement("button");
+    pill.className = "pill" + (isDone ? " done" : (isNow ? " active" : ""));
+    pill.innerHTML = `<div class="p-num"><span>${p.code}</span><span>${pDone}/${pTotal}</span></div><div class="p-name">${p.name}</div>`;
+    pill.onclick = () => {
+      switchTab("roadmap");
+      const el = document.getElementById("card-" + p.id);
+      if (el) {
+        el.querySelector(".phase-body").classList.remove("collapsed");
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    strip.appendChild(pill);
+
+    // Phase Card
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "card-" + p.id;
+    const collapsed = isDone ? " collapsed" : "";
+    card.innerHTML = `
+      <div class="phase-hdr" onclick="toggleCard('${p.id}')">
+        <h2>
+          <span>${isDone ? "&#9989;" : (isNow ? "&#128309;" : "&#9898;")}</span>
+          <span>${p.code} — ${p.name}</span>
+          <span class="tag ${tagClass}">${tagLabel}</span>
+        </h2>
+        <div style="font-size:12px;color:var(--muted)">
+          <strong>${pDone} / ${pTotal}</strong> &middot; <code>${p.dwg}</code>
+        </div>
+      </div>
+      <div class="phase-body${collapsed}">
+        <ul class="step-list">
+          ${p.steps.map(st => `
+            <li class="step-item ${state[st.id] ? 'checked' : ''}">
+              <input type="checkbox" id="${st.id}" ${state[st.id] ? 'checked' : ''} onchange="toggleStep('${st.id}', this.checked)" />
+              <label for="${st.id}" class="step-txt" style="cursor:pointer;flex:1">
+                <div class="step-title">${st.t}</div>
+                <div class="step-detail">${st.d}</div>
+              </label>
+            </li>
+          `).join("")}
+        </ul>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  const pct = Math.round((doneSteps / totalSteps) * 100);
+  document.getElementById("progText").textContent = `${doneSteps} / ${totalSteps} steps (${pct}%)`;
+  document.getElementById("progBar").style.width = pct + "%";
+}
+
+function toggleStep(id, checked) {
+  state[id] = checked;
+  saveState();
+  render();
+}
+
+function toggleCard(pid) {
+  const el = document.querySelector(`#card-${pid} .phase-body`);
+  if (el) el.classList.toggle("collapsed");
+}
+
+function expandAll(open) {
+  PHASES.forEach(p => {
+    const body = document.querySelector(`#card-${p.id} .phase-body`);
+    if (!body) return;
+    if (open) body.classList.remove("collapsed");
+    else {
+      const done = p.steps.every(st => state[st.id]);
+      if (done) body.classList.add("collapsed");
+      else body.classList.remove("collapsed");
+    }
+  });
+}
+
+function resetProgress() {
+  state = defaultState();
+  saveState();
+  render();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// Bimbila IDF Rational Calculator (GRDG 2023 App. C, p. C-24)
+const BIMBILA_I04 = { 5: 91.08, 10: 106.41, 15: 115.42, 20: 120.83, 25: 126.25, 50: 140.67, 75: 148.79, 100: 154.20 };
+function runCalc() {
+  const tr = parseInt(document.getElementById("calcTr").value, 10);
+  const tcMin = Math.max(1, parseFloat(document.getElementById("calcTc").value) || 15);
+  const C = Math.max(0.05, Math.min(1, parseFloat(document.getElementById("calcC").value) || 0.55));
+  const Aha = Math.max(0.01, parseFloat(document.getElementById("calcA").value) || 1.0);
+  const tcHr = tcMin / 60.0;
+  const I = BIMBILA_I04[tr] / Math.pow(tcHr + 0.6, 0.96);
+  const Q = (C * I * Aha) / 360.0; // m3/s (Rational Metric: C * I[mm/hr] * A[ha] / 360)
+  document.getElementById("outI").textContent = I.toFixed(2) + " mm/hr";
+  document.getElementById("outQ").textContent = Q.toFixed(3) + " m³/s";
+  document.getElementById("outLps").textContent = (Q * 1000).toFixed(1) + " L/s";
+}
+
+loadState();
+render();
+runCalc();
+</script>
+</body>
+</html>
