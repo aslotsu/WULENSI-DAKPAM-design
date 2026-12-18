@@ -624,10 +624,10 @@ const PHASES = [
     id: "p5", code: "Phase 5", name: "Cross-Sections & Volumes", defaultDone: false, current: true,
     dwg: "WULENSI-DAKPAM.dwg",
     steps: [
-      { id: "p5_1", t: "Create Sample Line Group Every 25 m Along WD-MAIN-CL", d: "Home → Sample Lines → WD-MAIN-CL → sample EG, WD-CORRIDOR, WD-CORR-DATUM, WD-CORR-TOP. Swath: 25 m L / 25 m R. Add extra stations at Culverts 1–3 (3+651, 5+453, 10+158) & Km 11+375." },
-      { id: "p5_2", t: "Compute Earthworks & Pavement/Concrete Material Volumes", d: "Analyze → Compute Materials → Cut/Fill (EG vs. WD-CORR-DATUM, Average End Area) + Structure Shapes (Pave1 AC, Base, Subbase, Curb, and U-Drain Ditch concrete 0.315 m²/m)." },
-      { id: "p5_3", t: "Audit Cut/Fill Balance & Generate Volume Reports", d: "Analyze → Volume Report (HTML/Excel) + Total Volume Table (per 1 km and Lot 1 vs. Lot 2 totals) + Mass Haul Diagram." },
-      { id: "p5_4", t: "Generate Detailed Cross-Section Views (3×3 per Sheet)", d: "Home → Section Views → Create Multiple Views (1:100 H / 1:50 V or 1:100, matching GHA office DESIGNLEVEL / GROUND LEVEL / OFFSET bands + link slope labels)." }
+      { id: "p5_1", t: "Create Clean 25 m Sample Line Group (SLG_WD_MAIN — 476 Lines)", d: "Done! Strict 25 m intervals (0+000–11+762.15) + Culverts 1–3 (3+651, 5+453, 10+158) & Km 11+375; slimmed DWG to 15.18 MB.", done: true },
+      { id: "p5_2", t: "Compute Earthworks & Export Official Volume Report", d: "Done! Archived to fixed/schedules/WD_EARTHWORKS_REPORT.html — Cut: 172,072 m³, Fill: 140,612 m³, Net: +31,460 m³ (C/F = 1.22; ~4% compacted balance!). Lot 1: 84,176 / 82,510 m³ (1.02); Lot 2: 87,896 / 58,103 m³ (1.51).", done: true },
+      { id: "p5_3", t: "Compute Pavement & Concrete Structure Quantities (BOQ)", d: "Analyze → Compute Materials → Add New Material List → Material List (Structures): Pave1 (50 mm AC), Base (150 mm), Subbase (250 mm), Curb, Sidewalk, and U-Drain Ditch concrete (0.315 m²/m) → export HTML report." },
+      { id: "p5_4", t: "Spot-Check Key Cross-Sections & Prep Phase 6 XS Sheets", d: "Spot-check 10–15 key sections (Wulensi town, Village Km 4+325, Culverts 1–3) in Model Space, remove the duplicate 11+375 sample line, then place full 475 sections in dedicated Phase 6 XS sheet DWG using GHA office bands." }
     ]
   },
   {
@@ -652,7 +652,7 @@ const PHASES = [
   }
 ];
 
-const STORAGE_KEY = "wd_gha_roadmap_v2";
+const STORAGE_KEY = "wd_gha_roadmap_v4";
 let state = {};
 
 function defaultState() {
