@@ -634,25 +634,25 @@ const PHASES = [
     id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: false, current: true,
     dwg: "Sheets DWGs + GHA Office Styles",
     steps: [
-      { id: "p6_1", t: "Import GHA Office Title Block, Blocks & Band Styles", d: "Use Manage → Import Styles from ASANKARE DUAL - OPTION 2.dwg (Coat of Arms, North Arrow, Scale Bar, 6 GHA Profile Bands, 3 Section Bands) + configure 1:1000 monochrome .ctb." },
-      { id: "p6_2", t: "Generate ~24 Plan & Profile Sheets (1:1000 H / 1:100 V)", d: "Output → Create View Frames → Create Sheets (~500 m/sheet, chainages Left→Right, 100 m E/N grid, matchlines, START/END boxes & curve data blocks)." },
-      { id: "p6_3", t: "Build Cover, Location Map, General Layout & Typical XS (Sheets 01–04)", d: "Include Ghana/Northern Region Location Map (QGIS), General Layout, and clean 2D Typical Cross-Sections (Rural 80, Town U-Drain w/ scuppers & blinding, Culvert 3 High-Fill)." },
-      { id: "p6_4", t: "Data-Link Control Pillar, Pinch-Point & Drainage Schedules", d: "Use TABLE → From a data link on fixed/schedules/WULENSI_DAKPAM_SCHEDULES.xlsx + Drainage Schedule + Horizontal Curve Setting-Out Table." },
-      { id: "p6_5", t: "Export GHA Setting-Out Reports & Plot Dakpam R29 + Cross-Sections", d: "Civil 3D Toolbox → Corridor Points Report (Daylight/Ditch_Out/EPS/ETW/Crown) + Alignment Stationing N/E Report, Dakpam R29 1:500 sheet, and all 25 m XS sheets." }
+      { id: "p6_1", t: "Import GHA S&D Styles & Build WD_PP_1000_A3.dwt", d: "Done! Imported new s&d styles from S&D_Template_2017.dwt into WULENSI-DAKPAM.dwg and built verified drawings/WD_PP_1000_A3.dwt (EPSG:25000, A3, AutoCAD PDF, monochrome.ctb, 1:1000 viewports).", done: true },
+      { id: "p6_2", t: "Generate 38 Plan & Profile Sheets (1:1000 A3)", d: "Done! Built 37 mainline sheets (drawings/VFG_WD_MAIN (1) - (2).dwg) + 1 Dakpam R29 cross-road sheet (drawings/VFG_WD_MAIN - (1).dwg) inside Sheet Set VFG_WD_MAIN.dst.", done: true },
+      { id: "p6_3", t: "Generate 475 Detailed Cross-Section Sheets (WD_XS_PRODUCTION.dwg)", d: "Save As WD_XS_PRODUCTION.dwg → Create Multiple Views (new s&d style & bands, new s&d_section sheet code set, section_A0_1 to 100 layout) → Create Section Sheets into VFG_WD_MAIN.dst." },
+      { id: "p6_4", t: "Export Setting-Out Reports & Batch Plot to PDF", d: "Toolbox → Corridor Points Report + Alignment 25 m Stationing N/E Report → save to fixed/schedules/ → PUBLISH all sheets to PDF." },
+      { id: "p6_5", t: "Assemble Cover, Key Plan, Typical XS & Data-Linked Schedules", d: "Attach Control Pillar Schedule, Pinch-Point Schedule (WULENSI_DAKPAM_SCHEDULES.xlsx), and 2D Typical XS (Rural 80, Town Vertical U-Drain, Culvert 3 Guardrails)." }
     ]
   },
   {
     id: "p7", code: "Phase 7", name: "Senior Engineer QA Pack", defaultDone: false,
     dwg: "Final PDF Set + Review Memo",
     steps: [
-      { id: "p7_1", t: "Run A3 Half-Size Print Readability Check", d: "Plot 2 sample P&P sheets and 1 XS sheet to A3 PDF: check zero overlapping labels, bold FG vs. screened EG (monochrome .ctb!), legible text ≥ 2.0 mm on A1." },
-      { id: "p7_2", t: "Complete GRDG (2023) Appendix G Design Check Sheet", d: "Tick through p. G-1 to G-5 (Basic Conditions, Geometric Design, Intersection, Earthworks, Drainage, Culvert Cover, Guardrails)." },
-      { id: "p7_3", t: "Stamp Preliminary Status & Attach 1-Page Design Review Memo", d: "Stamp 'PRELIMINARY DESIGN — FOR REVIEW (REV P01)'. Summarize Cut/Fill + pavement/concrete BOQ & flag key Senior decisions (Culvert 1 cell size, PID 11063 @ 4.06 m L, Pillar 8 single-obs check, NEDCo relocations, Km 11+000–11+500 infill topo request)." }
+      { id: "p7_1", t: "Run A3 Half-Size Print Readability Check", d: "Plot 2 sample P&P sheets and 1 XS sheet to A3 PDF: check zero overlapping labels, bold FG vs. screened EG (monochrome.ctb), legible band text." },
+      { id: "p7_2", t: "Complete GRDG (2023) Appendix G Design Check Sheet & Transmittal Memo", d: "Drafted in fixed/PHASE7_SENIOR_ENGINEER_TRANSMITTAL_MEMO.md with exact verified Cut/Fill, BOQ, pinch points, survey infill note, and Appendix G checklist!", done: true },
+      { id: "p7_3", t: "Final Sign-Off, Stamp REV P01 & Hand Over Package", d: "Verify PDFs match transmittal inventory, finalize Setting-Out links, and submit Preliminary Design Rev P01 to Senior Engineer." }
     ]
   }
 ];
 
-const STORAGE_KEY = "wd_gha_roadmap_v6";
+const STORAGE_KEY = "wd_gha_roadmap_v7";
 let state = {};
 
 function defaultState() {
