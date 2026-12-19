@@ -626,7 +626,7 @@ const PHASES = [
     steps: [
       { id: "p5_1", t: "Create Clean 25 m Sample Line Group (SLG_WD_MAIN — 476 Lines)", d: "Done! Strict 25 m intervals (0+000–11+762.15) + Culverts 1–3 (3+651, 5+453, 10+158) & Km 11+375; slimmed DWG to 15.18 MB.", done: true },
       { id: "p5_2", t: "Compute Earthworks & Export Official Volume Report", d: "Done! Archived to fixed/schedules/WD_EARTHWORKS_REPORT.html — Cut: 172,072 m³, Fill: 140,612 m³, Net: +31,460 m³ (C/F = 1.22; ~4% compacted balance!). Lot 1: 84,176 / 82,510 m³ (1.02); Lot 2: 87,896 / 58,103 m³ (1.51).", done: true },
-      { id: "p5_3", t: "Compute Pavement & Concrete Structure Quantities (BOQ)", d: "Analyze → Compute Materials → Add New Material List → Material List (Structures): Pave1 (50 mm AC), Base (150 mm), Subbase (250 mm), Curb, Sidewalk, and U-Drain Ditch concrete (0.315 m²/m) → export HTML report." },
+      { id: "p5_3", t: "Compute Pavement & Concrete Structure Quantities (BOQ)", d: "Done! Archived to fixed/schedules/WD_STRUCTURES_BOQ_REPORT.html — Pave1 (50 mm AC): 6,041 m³, Base (150 mm): 19,602 m³, Subbase (250 mm): 37,675 m³, plus Town RC U-Drain concrete: 567 m³ (1,800 lin.m) & Sidewalk: 270 m³.", done: true },
       { id: "p5_4", t: "Spot-Check Key Cross-Sections & Prep Phase 6 XS Sheets", d: "Spot-check 10–15 key sections (Wulensi town, Village Km 4+325, Culverts 1–3) in Model Space, remove the duplicate 11+375 sample line, then place full 475 sections in dedicated Phase 6 XS sheet DWG using GHA office bands." }
     ]
   },
@@ -652,7 +652,7 @@ const PHASES = [
   }
 ];
 
-const STORAGE_KEY = "wd_gha_roadmap_v4";
+const STORAGE_KEY = "wd_gha_roadmap_v5";
 let state = {};
 
 function defaultState() {
