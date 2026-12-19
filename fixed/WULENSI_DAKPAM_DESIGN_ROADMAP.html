@@ -239,7 +239,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" onclick="expandAll(true)">Expand All</button>
         <button class="btn" onclick="expandAll(false)">Collapse Done</button>
-        <button class="btn" onclick="resetProgress()">Reset to Phase 5 Start</button>
+        <button class="btn" onclick="resetProgress()">Reset to Phase 6 Start</button>
       </div>
     </div>
     <div class="prog-bar-outer"><div id="progBar" class="prog-bar-inner"></div></div>
@@ -258,8 +258,8 @@
   <!-- TAB 1: FULL ROADMAP -->
   <section id="tab-roadmap" class="tab-panel active">
     <div class="callout ok">
-      <strong>Status — Phases 0–4 Complete (Commit <code>1398822</code>) &rarr; Starting Phase 5!</strong> All 4 Assemblies (<code>100/100</code>), the <code>11.78 km</code> <code>WD-CORRIDOR</code> (5 baselines, 12 regions), the <code>0.0000 m</code> Dakpam <code>R29</code> T-junction (<code>12 m</code> curb returns), and bounded <code>WD-CORR-TOP</code> &amp; <code>WD-CORR-DATUM</code> surfaces are complete!
-      <br><em>Next:</em> <strong>Phase 5</strong> (25 m Sample Lines, Exact Cut/Fill &amp; Material Volumes, Detailed Cross-Sections) &rarr; optional <strong>Phase 3B</strong> (QGIS catchments + HY-8 culvert/U-drain check) &rarr; <strong>Phase 6</strong> (1:1000 Sheet Set using GHA office Title Block &amp; Styles) &rarr; <strong>Phase 7</strong> (Senior Engineer QA Pack).
+      <strong>Status — Phases 0–5 Complete &rarr; Entering Phase 6 (GHA Sheet Production)!</strong> All 4 Assemblies (<code>100/100</code>), <code>WD-CORRIDOR</code> + Dakpam <code>R29</code> T-junction, bounded <code>TOP/DATUM</code> surfaces, <code>475</code> clean <code>25 m</code> Sample Lines, verified 3D Earthworks (<code>172,072 m&sup3;</code> Cut / <code>140,612 m&sup3;</code> Fill, <code>C/F = 1.22</code>), Pavement BOQ (<code>6,041 m&sup3;</code> AC / <code>19,602 m&sup3;</code> Base / <code>37,675 m&sup3;</code> Subbase / <code>567 m&sup3;</code> U-Drain concrete), and visually QA'd Cross-Sections are DONE!
+      <br><em>Next:</em> <strong>Phase 6</strong> (Import GHA Office Title Block &amp; Band Styles from <code>ASANKARE DUAL - OPTION 2.dwg</code>, produce ~24 <code>1:1000</code> Plan &amp; Profile sheets + Dedicated XS Sheets + Setting-Out Reports) &rarr; optional <strong>Phase 3B</strong> (QGIS + HY-8) &rarr; <strong>Phase 7</strong> (Senior Engineer QA Pack).
     </div>
     <div id="phasesContainer"></div>
   </section>
@@ -621,17 +621,17 @@ const PHASES = [
     ]
   },
   {
-    id: "p5", code: "Phase 5", name: "Cross-Sections & Volumes", defaultDone: false, current: true,
+    id: "p5", code: "Phase 5", name: "Cross-Sections & Volumes", defaultDone: true,
     dwg: "WULENSI-DAKPAM.dwg",
     steps: [
-      { id: "p5_1", t: "Create Clean 25 m Sample Line Group (SLG_WD_MAIN — 476 Lines)", d: "Done! Strict 25 m intervals (0+000–11+762.15) + Culverts 1–3 (3+651, 5+453, 10+158) & Km 11+375; slimmed DWG to 15.18 MB.", done: true },
-      { id: "p5_2", t: "Compute Earthworks & Export Official Volume Report", d: "Done! Archived to fixed/schedules/WD_EARTHWORKS_REPORT.html — Cut: 172,072 m³, Fill: 140,612 m³, Net: +31,460 m³ (C/F = 1.22; ~4% compacted balance!). Lot 1: 84,176 / 82,510 m³ (1.02); Lot 2: 87,896 / 58,103 m³ (1.51).", done: true },
-      { id: "p5_3", t: "Compute Pavement & Concrete Structure Quantities (BOQ)", d: "Done! Archived to fixed/schedules/WD_STRUCTURES_BOQ_REPORT.html — Pave1 (50 mm AC): 6,041 m³, Base (150 mm): 19,602 m³, Subbase (250 mm): 37,675 m³, plus Town RC U-Drain concrete: 567 m³ (1,800 lin.m) & Sidewalk: 270 m³.", done: true },
-      { id: "p5_4", t: "Spot-Check Key Cross-Sections & Prep Phase 6 XS Sheets", d: "Spot-check 10–15 key sections (Wulensi town, Village Km 4+325, Culverts 1–3) in Model Space, remove the duplicate 11+375 sample line, then place full 475 sections in dedicated Phase 6 XS sheet DWG using GHA office bands." }
+      { id: "p5_1", t: "Create Clean 25 m Sample Line Group (SLG_WD_MAIN — 475 Unique Lines)", d: "Done! Strict 25 m intervals (0+000–11+762.15) + Culverts 1–3 (3+651, 5+453, 10+158) & Km 11+375; slimmed DWG to 15.2 MB." },
+      { id: "p5_2", t: "Compute Earthworks & Export Official Volume Report", d: "Done! Archived to fixed/schedules/WD_EARTHWORKS_REPORT.html — Cut: 172,072 m³, Fill: 140,612 m³, Net: +31,460 m³ (C/F = 1.22; ~4% compacted balance!). Lot 1: 84,176 / 82,510 m³ (1.02); Lot 2: 87,896 / 58,103 m³ (1.51)." },
+      { id: "p5_3", t: "Compute Pavement & Concrete Structure Quantities (BOQ)", d: "Done! Archived to fixed/schedules/WD_STRUCTURES_BOQ_REPORT.html — Pave1 (50 mm AC): 6,041 m³, Base (150 mm): 19,602 m³, Subbase (250 mm): 37,675 m³, plus Town RC U-Drain concrete: 567 m³ (1,800 lin.m) & Sidewalk: 270 m³." },
+      { id: "p5_4", t: "Visual Cross-Section QA Spot-Check (Town U-Drain & Culvert 3 Guardrails)", d: "Done! Visually verified 4+250 (flush vertical U-drain, kerb, 3 pavement layers, 1.5 m sidewalks, 2:1 daylight) and 10+175 (W-beam guardrails on +0.60 m widening, clean 2:1/1.5:1 valley fill) — 0 spikes, 0 overlaps." }
     ]
   },
   {
-    id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: false,
+    id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: false, current: true,
     dwg: "Sheets DWGs + GHA Office Styles",
     steps: [
       { id: "p6_1", t: "Import GHA Office Title Block, Blocks & Band Styles", d: "Use Manage → Import Styles from ASANKARE DUAL - OPTION 2.dwg (Coat of Arms, North Arrow, Scale Bar, 6 GHA Profile Bands, 3 Section Bands) + configure 1:1000 monochrome .ctb." },
@@ -652,7 +652,7 @@ const PHASES = [
   }
 ];
 
-const STORAGE_KEY = "wd_gha_roadmap_v5";
+const STORAGE_KEY = "wd_gha_roadmap_v6";
 let state = {};
 
 function defaultState() {
