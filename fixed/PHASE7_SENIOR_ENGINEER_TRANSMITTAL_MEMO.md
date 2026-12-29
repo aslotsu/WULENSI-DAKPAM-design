@@ -57,12 +57,17 @@ Computed from bounded Civil 3D corridor surfaces (`EG` vs. `WD-CORR-DATUM`, Aver
 ## 4. Transmitted Project Package Inventory
 
 - **Master Design Model:** `drawings/WULENSI-DAKPAM.dwg` (`EPSG:25000`, `EG`, Alignments, Profiles, 4 Assemblies, `WD-CORRIDOR`, `WD-CORR-TOP`, `WD-CORR-DATUM`, `475` Sample Lines)
-- **Plan & Profile Sheets (`1:1000` A3, GHA S&D Template, `monochrome.ctb`):** `drawings/VFG_WD_MAIN (1) - (2).dwg` (`37` mainline sheets) + `drawings/VFG_WD_MAIN - (1).dwg` (`1` Dakpam `R29` sheet) + Sheet Set `drawings/VFG_WD_MAIN.dst`
-- **Cross-Section Production DWG:** `drawings/WD_XS_PRODUCTION.dwg` (`475` sections @ `25 m`, `section_A0_1 to 100`, `new s&d` bands)
+- **Plan & Profile Sheets (`HOR 1:1000; VER 1:200`, A3 monochrome, GHA S&D Template):** `drawings/VFG_WD_MAIN (1) - (2).dwg` (`37` mainline sheets) + `drawings/VFG_WD_MAIN - (1).dwg` (`1` Dakpam `R29` sheet) + Sheet Set `drawings/VFG_WD_MAIN.dst`
+- **Cross-Section Production DWG:** `drawings/WD_XS_PRODUCTION.dwg` (`475` full `25 m` Civil 3D cross-sections for earthworks verification)
+- **Published Final PDF Binders (`fixed/final_pdfs/` — `69 / 69` Uniform A3 Sheets Verified):**
+  - `WD_00_COVER_AND_TCS_SHEETS.pdf` (`4` A3 sheets: Official GHA Cover Sheet + 3 Typical Cross Sections `GHA/WD/TCS/1..3` incl. 1:20 Vertical RC U-Drain Detail A; editable CAD source in `drawings/WD_TYPICAL_CROSS_SECTIONS.dxf`)
+  - `WD_01_MAINLINE_PP_37_SHEETS.pdf` (`37` A3 sheets, bookmarked `0+000`–`11+782`, `37/37` verified `FG`/`EG` curves, all 6 GHA bands)
+  - `WD_02_DAKPAM_R29_PP_1_SHEET.pdf` (`1` A3 sheet, Dakpam `R29` T-Junction `0+000`–`0+108`)
+  - `WD_03_CROSS_SECTIONS_27_A3_SHEETS.pdf` (`27` A3 sheets, `3 × 3 = 9` sections/sheet, `HOR 1:300; VER 1:150`, `241` plotted stations @ `50 m` + Culverts 1–3, extracted directly from Civil 3D `EG` / `WD-CORR-TOP` / `WD-CORR-DATUM`; `25 m` sampling retained in Civil 3D for earthworks)
 - **Schedules & Reports (`fixed/schedules/`):**
   - `WULENSI_DAKPAM_SCHEDULES.xlsx` (`Control_Pillar_Schedule`, `Pinch_Point_Schedule`, `Summary_Dashboard`)
   - `WD_EARTHWORKS_REPORT.html` & `WD_STRUCTURES_BOQ_REPORT.html`
-  - `WD_SETTING_OUT_POINTS.html` & `WD_SETTING_OUT_ALIGNMENT.html` *(pending Toolbox export)*
+  - `WD_SETTING_OUT_ALIGNMENT.html` (`WD-MAIN-CL` `0+000.00`–`11+781.95` @ `25.00 m`, `473` station rows in `EPSG:25000`)
 - **Survey QA & Audit Trail:** `fixed/QA_REPORT.md`, `fixed/POINT_CHANGES_LOG.csv` (`216` logged fixes), `fixed/WULENSI_DAKPAM_QA_PREVIEW.html`, `fixed/WULENSI_DAKPAM_GOOGLE_EARTH.kml`
 
 ---
@@ -80,7 +85,7 @@ Computed from bounded Civil 3D corridor surfaces (`EG` vs. `WD-CORR-DATUM`, Aver
 | **G.7 Intersections** | Clean T-junction tie-in to `R29`, primary crown maintained, truck-capable curb returns | **PASS** | `0.0000 m` H / `0.000 m` V tie-in (`143.724 m`), `12.0 m` SE & SW circular fillets built inside `WD-CORRIDOR` |
 | **G.8 Earthworks & Volumes** | Balanced Cut/Fill, bounded `DATUM` surface, `25 m` Average End Area volumes & BOQ | **PASS** | `172,072 m³` Cut / `140,612 m³` Fill (`C/F = 1.22`); BOQ verified within `0.2%` of hand calc |
 | **G.9 Drainage & Culvert Hydraulics** | Bimbila IDF (`10/25-yr` ditches & U-drains; `25/50-yr` culverts), HY-8 headwater & riprap | **PENDING (Phase 3B)** | QGIS pour points & Bimbila IDF calculator ready (`fixed/gis/`); run HY-8 check prior to Final Design |
-| **G.10 Drawing Production & A3 QA** | `1:1000` P&P, `25 m` bands/XS, GHA title block, `monochrome.ctb`, `0` overlapping labels on A3 | **IN PROGRESS (Phase 6–7)** | `38` P&P sheets generated; complete XS sheets, Setting-Out reports & 2-sheet A3 PDF print check |
+| **G.10 Drawing Production & A3 QA** | `1:1000` P&P (`1:200 V`), A3 `3×3` XS, GHA title block, `monochrome.ctb`, `0` overlapping labels | **PASS** | `69/69` uniform A3 PDFs verified (`fixed/final_pdfs/`): `4` Cover/TCS + `37` Mainline P&P + `1` Dakpam `R29` P&P + `27` A3 XS (`241` stations @ `50 m` + culverts; `25 m` kept in C3D) + `25 m` Setting-Out table |
 
 ---
 

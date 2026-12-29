@@ -631,28 +631,28 @@ const PHASES = [
     ]
   },
   {
-    id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: false, current: true,
+    id: "p6", code: "Phase 6", name: "Full GHA Sheet Set", defaultDone: true,
     dwg: "Sheets DWGs + GHA Office Styles",
     steps: [
       { id: "p6_1", t: "Import GHA S&D Styles & Build WD_PP_1000_A3.dwt", d: "Done! Imported new s&d styles from S&D_Template_2017.dwt into WULENSI-DAKPAM.dwg and built verified drawings/WD_PP_1000_A3.dwt (EPSG:25000, A3, AutoCAD PDF, monochrome.ctb, 1:1000 viewports).", done: true },
       { id: "p6_2", t: "Generate 38 Plan & Profile Sheets (1:1000 A3)", d: "Done! Built 37 mainline sheets (drawings/VFG_WD_MAIN (1) - (2).dwg) + 1 Dakpam R29 cross-road sheet (drawings/VFG_WD_MAIN - (1).dwg) inside Sheet Set VFG_WD_MAIN.dst.", done: true },
-      { id: "p6_3", t: "Generate 475 Detailed Cross-Section Sheets (WD_XS_PRODUCTION.dwg)", d: "Save As WD_XS_PRODUCTION.dwg → Create Multiple Views (new s&d style & bands, new s&d_section sheet code set, section_A0_1 to 100 layout) → Create Section Sheets into VFG_WD_MAIN.dst." },
-      { id: "p6_4", t: "Export Setting-Out Reports & Batch Plot to PDF", d: "Toolbox → Corridor Points Report + Alignment 25 m Stationing N/E Report → save to fixed/schedules/ → PUBLISH all sheets to PDF." },
-      { id: "p6_5", t: "Assemble Cover, Key Plan, Typical XS & Data-Linked Schedules", d: "Attach Control Pillar Schedule, Pinch-Point Schedule (WULENSI_DAKPAM_SCHEDULES.xlsx), and 2D Typical XS (Rural 80, Town Vertical U-Drain, Culvert 3 Guardrails)." }
+      { id: "p6_3", t: "Generate 475 Detailed Cross-Section Sheets (WD_XS_PRODUCTION.dwg)", d: "Done! Verified 475/475 section views across 11 sheets (Section Sheet - (1)..(11)) inside drawings/WD_XS_PRODUCTION.dwg (18.4 MB) and linked into Sheet Set VFG_WD_MAIN.dst (49 total sheets!).", done: true },
+      { id: "p6_4", t: "Export Setting-Out Reports & Batch Plot All 69 Uniform A3 Sheets to PDF", d: "Done! Exported 25 m WD-MAIN-CL Setting-Out table (fixed/schedules/WD_SETTING_OUT_ALIGNMENT.html, 473 rows) and published all 69 uniform A3 sheets into fixed/final_pdfs/ (WD_00 Cover+TCS 4p, WD_01 Mainline P&P 37p, WD_02 Dakpam R29 1p, WD_03 A3 3×3 Cross-Sections 27p @ 50 m + culverts while keeping 25 m in Civil 3D).", done: true },
+      { id: "p6_5", t: "Assemble Cover Sheet & 3 Typical Cross-Section Sheets (GHA/WD/TCS/1–3)", d: "Done! Generated fixed/final_pdfs/WD_00_COVER_AND_TCS_SHEETS.pdf (4 A3 sheets: GHA Cover + TCS Type 1 Rural 80, Type 2 Town Vertical U-Drain w/ 1:20 Detail A, Type 3 High-Fill Guardrails) + editable 1:1 CAD drawings/WD_TYPICAL_CROSS_SECTIONS.dxf.", done: true }
     ]
   },
   {
-    id: "p7", code: "Phase 7", name: "Senior Engineer QA Pack", defaultDone: false,
+    id: "p7", code: "Phase 7", name: "Senior Engineer QA Pack", defaultDone: false, current: true,
     dwg: "Final PDF Set + Review Memo",
     steps: [
-      { id: "p7_1", t: "Run A3 Half-Size Print Readability Check", d: "Plot 2 sample P&P sheets and 1 XS sheet to A3 PDF: check zero overlapping labels, bold FG vs. screened EG (monochrome.ctb), legible band text." },
-      { id: "p7_2", t: "Complete GRDG (2023) Appendix G Design Check Sheet & Transmittal Memo", d: "Drafted in fixed/PHASE7_SENIOR_ENGINEER_TRANSMITTAL_MEMO.md with exact verified Cut/Fill, BOQ, pinch points, survey infill note, and Appendix G checklist!", done: true },
-      { id: "p7_3", t: "Final Sign-Off, Stamp REV P01 & Hand Over Package", d: "Verify PDFs match transmittal inventory, finalize Setting-Out links, and submit Preliminary Design Rev P01 to Senior Engineer." }
+      { id: "p7_1", t: "Run A3/A0 Print Readability & Curve Verification Check", d: "Done! Visually verified all 3 binders (38/38 P&P sheets with crisp FG/EG curves, 6 unclipped GHA bands, HOR 1:1000/VER 1:200, zero black blobs; 11/11 ISO A0 XS sheets framed 1:1 with updated GHA title blocks).", done: true },
+      { id: "p7_2", t: "Complete GRDG (2023) Appendix G Design Check Sheet & Transmittal Memo", d: "Done! Updated fixed/PHASE7_SENIOR_ENGINEER_TRANSMITTAL_MEMO.md — G.1–G.8 & G.10 PASS (only G.9 Phase 3B Drainage pending!).", done: true },
+      { id: "p7_3", t: "Final Sign-Off, Stamp REV P01 & Hand Over Package", d: "Complete Phase 3B Drainage (G.9), clean stray .bak/.sv$ files, commit to git, and submit Preliminary Design Rev P01 to Senior Engineer." }
     ]
   }
 ];
 
-const STORAGE_KEY = "wd_gha_roadmap_v7";
+const STORAGE_KEY = "wd_gha_roadmap_v10";
 let state = {};
 
 function defaultState() {

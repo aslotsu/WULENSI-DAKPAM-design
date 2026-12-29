@@ -4,6 +4,7 @@
 *.bak
 *.sv$
 *.ac$
+*.ds$
 *.err
 *.log
 ErrorReports/
